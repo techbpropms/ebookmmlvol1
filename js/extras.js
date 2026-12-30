@@ -167,7 +167,7 @@ o=vec4(c,1.);}`;
   const inl = e => { let o = ''; e.childNodes.forEach(n => { if (n.nodeType === 3) o += esc(n.data); else if (n.nodeType === 1 && !n.matches('svg,script,style,button,img') && !off(n)) { const t = n.tagName, x = inl(n), blk = !/^inline$/.test(getComputedStyle(n).display); if (t === 'BR') o += ' '; else { const w = t === 'B' || t === 'STRONG' ? ['<b>', '</b>'] : t === 'I' || t === 'EM' ? ['<i>', '</i>'] : t === 'A' && /^(https?|mailto):/.test(n.href) && !n.dataset.go ? ['<a target="_blank" rel="noopener" href="' + esc(n.href).replace(/"/g, '&quot;') + '">', '</a>'] : ['', '']; o += (blk ? ' ' : '') + w[0] + x + w[1] + (blk ? ' ' : ''); } } }); return o.replace(/\s+/g, ' '); };
   const pic = (i, cap) => { const r = i.getAttribute('src') || ''; if (/\/av\/|logo/.test(r)) return ''; return '<figure><img loading="lazy" src="' + r + '" alt="' + esc(i.alt).replace(/"/g, '&quot;') + '">' + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</figure>'; };
   const walk = (e, ctx) => {
-    if (e.matches('svg,script,style,button,.rh,.fo,.bmr,.skc,.clg,.qbox,.sbqr,.lv,.lvs') || off(e)) return '';
+    if (e.matches('svg,script,style,button,.rh,.fo,.bmr,.skc,.clg,.qbox,.sbqr,.bioqr,.lv,.lvs') || off(e)) return '';
     if (e.tagName === 'IMG') return pic(e, '');
     if (e.tagName === 'FIGURE') { const im = [...e.querySelectorAll('img')], c = e.querySelector('figcaption'); const g = im.map((i, k) => pic(i, k === im.length - 1 && c ? inl(c) : '')).join(''); return g || (e.textContent.trim() && !im.length ? '<p>' + inl(e) + '</p>' : c ? '<p class="st">' + inl(c) + '</p>' : ''); }
     const T = e.tagName, kids = e.querySelector(BL);

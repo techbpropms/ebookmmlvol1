@@ -42,6 +42,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-u
 </style>
 <style>
 /* QR codes are links: tap, click or scan */
+.bio:has(.bioqr){display:grid!important;grid-template-columns:auto minmax(0,1fr) auto}
+.bioqr{display:block;width:5em;text-align:center;text-decoration:none!important;border:0!important;transition:transform .18s;cursor:pointer}
+.bioqr *{pointer-events:none}.bioqr svg{display:block;width:100%;height:auto}
+.bioqr small{display:block;font:700 .56em/1 Inter,sans-serif;color:var(--red);margin-top:.15em}
+@media (hover:hover){.bioqr:hover{transform:scale(1.05)}}
+.bioqr:focus-visible{outline:.18em solid #c41e3a;outline-offset:.15em}
 .pzs a.qbox{display:block;color:inherit;text-decoration:none;font-size:1em;margin:0;border:.22em solid var(--rb)}
 a.qbox *,.dqr *,.bqr *{pointer-events:none}
 .qt,a.qbox,.sbqr,.dqr{transition:transform .18s;cursor:pointer}
@@ -438,7 +444,7 @@ body:not(.ready) .page{position:relative;width:min(100%,620px);aspect-ratio:210/
     <p style="letter-spacing:-0.015em;word-spacing:-0.015em;font-size:1.0011em!important">This magazine is called <i>Behind the WHEEL</i>, and the name is exactly right. Behind every vehicle we sell is a team. Behind every member of that team is a family. And behind all of us is a name our customers have trusted for generations. Keeping that name safe for the next generation is a job we can only do together.</p>
     <p>If you have an idea that could make us better, or a concern you feel is not being heard, share it with your manager, with HR or through the editorial team. I would like to hear from you, and I would be glad to see your words in these pages too.</p>
   </div>
-  <div class="bio"><img src="img/av/babu.jpg" alt="Dr. Babu B."><span><b>Dr. Babu Balakrishnan</b> joined the board of Marikar (Motors) Ltd. as a non-executive independent director in January 2026. He earlier spent close to a decade with the company, rising to Assistant General Manager (HR). He is now Co-Founder and Principal Consultant of BPro Consulting &amp; Technologies, and a Co-Founder of Copperliners Publishing LLP.<span class="bl"><a class="wl" href="https://www.drbabu.in" target="_blank" rel="noopener">www.drbabu.in</a> | <a class="wl" href="https://www.bpropms.com" target="_blank" rel="noopener">www.bpropms.com</a></span></span></div>
+  <div class="bio"><img src="img/av/babu.jpg" alt="Dr. Babu B."><span><b>Dr. Babu Balakrishnan</b> joined the board of Marikar (Motors) Ltd. as a non-executive independent director in January 2026. He earlier spent close to a decade with the company, rising to Assistant General Manager (HR). He is now Co-Founder and Principal Consultant of BPro Consulting &amp; Technologies, and a Co-Founder of Copperliners Publishing LLP.<span class="bl"><a class="wl" href="https://www.drbabu.in" target="_blank" rel="noopener">www.drbabu.in</a> | <a class="wl" href="https://www.bpropms.com" target="_blank" rel="noopener">www.bpropms.com</a></span></span><a class="bioqr" href="https://www.drbabu.in/" target="_blank" rel="noopener"><svg role="img" aria-label="QR code for Dr. Babu Balakrishnan’s website, www.drbabu.in" viewBox="0 0 29 29" class="qrs"><path fill="#fff" d="M0 0h29v29h-29z"/><path class="qrline" stroke="#1c2736" d="M2 2.5h7m2 0h1m1 0h1m3 0h1m2 0h7m-25 1h1m5 0h1m1 0h4m1 0h3m2 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m4 0h1m3 0h1m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h3m2 0h3m2 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m3 0h1m3 0h3m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h1m1 0h3m1 0h1m-16 1h1m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m2 0h1m3 0h1m2 0h1m-24 1h5m4 0h1m1 0h1m4 0h1m1 0h1m5 0h1m-25 1h1m2 0h5m1 0h2m1 0h1m1 0h1m1 0h4m2 0h3m-24 1h1m2 0h1m4 0h1m2 0h3m3 0h1m4 0h1m-24 1h1m1 0h2m1 0h2m1 0h6m2 0h4m1 0h1m1 0h2m-24 1h1m1 0h2m5 0h3m3 0h1m1 0h1m2 0h1m2 0h1m-25 1h1m3 0h1m1 0h2m3 0h3m2 0h4m2 0h3m-24 1h1m6 0h1m3 0h2m4 0h1m1 0h1m2 0h1m-24 1h1m2 0h2m1 0h2m1 0h3m1 0h2m1 0h6m-14 1h2m1 0h1m4 0h1m3 0h2m1 0h2m-25 1h7m3 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2m-25 1h1m5 0h1m2 0h1m1 0h1m1 0h2m1 0h1m3 0h2m1 0h2m-25 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h6m1 0h2m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h4m-23 1h1m1 0h3m1 0h1m1 0h5m1 0h3m3 0h1m3 0h1m-25 1h1m5 0h1m2 0h2m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1m-24 1h7m1 0h5m1 0h3m2 0h1m3 0h2"/></svg><small>Scan here</small></a></div>
   <div class="fo"><span>Behind the WHEEL · October–December 2026</span><b>7</b></div>
 </div></div>
 
@@ -2779,7 +2785,7 @@ html{hyphenate-limit-chars:6 3 2}
 }
 </script>
 <script src="js/sketches.js"></script>
-<script src="js/extras.js?v=2"></script>
+<script src="js/extras.js?v=3"></script>
 <script>
 {
   const B = window.BTW;
