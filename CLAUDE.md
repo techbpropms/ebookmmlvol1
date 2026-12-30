@@ -23,3 +23,7 @@ Owner: tech@bpropms.com (GitHub `techbpropms`). Custom domain via `CNAME`; DNS i
 - More than one Claude session may work here. Always fetch and build on the newest `main`; push fast-forward
   only; never force-push or rewrite history.
 - Test locally before pushing (`python3 -m http.server`, then open `/` and `/book.html`).
+
+## Downloads
+- `downloads/` holds the high-resolution PDF and the print files for Issue 01 (linked from the editorial
+  team's email). Replace these files when the magazine changes; keep the same file names.
