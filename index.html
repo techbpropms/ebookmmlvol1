@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="btw-build" content="20261230-2047">
+<script>/* newest version for every reader: when a newer build is published, an open or saved copy reloads itself once */
+(function(){var B='20261230-2047';function chk(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;var k='btw-upd-'+v.build;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace(location.pathname+'?v='+v.build+location.hash)}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Behind the WHEEL · Digital edition from 2 January 2027 · Marikar Group</title>
 <meta name="description" content="Thank you for scanning. The digital edition of Behind the WHEEL, the Marikar Group house magazine, will be available from 2 January 2027, after its official launch by our Group CEO.">
@@ -82,9 +86,15 @@ p{font-size:15.5px;line-height:1.6;margin-top:12px}
 (function(){
   var launch = Date.UTC(2027, 0, 2, 4, 0); // 2 Jan 2027 09:30 IST
   var box = document.getElementById('count');
+  // after the launch: open the ebook at the main address if it is already there (fresh copy, never a saved one), otherwise at book.html
+  var gone = false;
+  function go(){ if (gone) return; gone = true;
+    fetch('./?t=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.text(); }).then(function(t){
+      location.replace(t.indexOf('js/page-flip' + '.browser.js') > -1 ? './?v=' + Date.now() + location.hash : 'book.html' + location.hash);
+    }).catch(function(){ location.replace('book.html' + location.hash); }); }
   function tick(){
     var ms = launch - Date.now();
-    if (ms <= 0){ box.hidden = true; location.replace('book.html' + location.hash); return; }
+    if (ms <= 0){ box.hidden = true; go(); return; }
     var m = Math.floor(ms / 60000);
     document.getElementById('cd').textContent = Math.floor(m / 1440);
     document.getElementById('ch').textContent = Math.floor(m % 1440 / 60);

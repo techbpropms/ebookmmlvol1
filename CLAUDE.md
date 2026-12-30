@@ -26,6 +26,13 @@ Owner: tech@bpropms.com (GitHub `techbpropms`). Custom domain via `CNAME`; DNS i
   only; never force-push or rewrite history.
 - Test locally before pushing (`python3 -m http.server`, then open `/` and `/book.html`).
 
+## Keeping every reader on the newest version
+- `version.json` holds the build id; `book.html` and `index.html` carry the same id (`btw-build` meta and `var B=` in the
+  first script). When you publish a change, set one new id in all three (and in the `?v=` of the js/css links): open
+  tabs and saved copies then reload themselves once. GitHub Pages lets browsers keep a page for 10 minutes otherwise.
+- After 9:30 IST on 2 Jan the holding page checks the live main address before redirecting, so a saved holding page
+  cannot bounce between `./` and the `book.html` stub.
+
 ## Downloads
 - `downloads/` holds the high-resolution PDF and the print files for Issue 01 (linked from the editorial
   team's email). Replace these files when the magazine changes; keep the same file names.
