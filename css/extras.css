@@ -108,6 +108,8 @@ html.still .spn,.pdf .spn{display:none}
 /* music pop-up, shown only where the browser holds the sound until the first tap */
 .mgate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(10,16,28,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);cursor:pointer;animation:mgIn .35s ease}
 .mgate[hidden]{display:none}
+.mgate{touch-action:manipulation}
+.mgate.mgo{opacity:0;transition:opacity .3s ease}
 .mgc{width:min(360px,calc(100vw - 32px));box-sizing:border-box;padding:26px 24px 20px;border-radius:18px;background:#fff;color:#1c2736;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.45);font:400 15px/1.5 Inter,sans-serif}
 .mgi{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:#fdf1f3;animation:mgP 1.6s ease-in-out infinite}
 .mgi svg{width:34px;height:34px;fill:none;stroke:#c41e3a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -120,3 +122,39 @@ html.still .spn,.pdf .spn{display:none}
 @keyframes mgIn{from{opacity:0}to{opacity:1}}
 @keyframes mgP{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.mgate,.mgi{animation:none}}
+
+/* ---- phones and small screens (tested on iPhone, iPad, Mac Safari, Android, Chrome and Firefox) ---- */
+/* the text-view pointer shown once per visit on phones */
+.aatip{position:fixed;z-index:75;display:flex;align-items:center;gap:10px;max-width:min(330px,calc(100vw - 16px));padding:10px 14px 10px 10px;border:0;border-radius:12px;background:#162f50;color:#fff;font:500 14px/1.35 Inter,sans-serif;text-align:left;box-shadow:0 10px 28px rgba(0,0,0,.35);cursor:pointer;animation:aaIn .3s ease;transition:opacity .3s}
+.aatip b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#fff;color:#162f50;font:700 16px/1 "Source Serif 4",Georgia,serif}
+.aatip::after{content:"";position:absolute;bottom:-7px;left:calc(var(--ax,24px) - 7px);border:7px solid transparent;border-bottom:0;border-top-color:#162f50}
+.aatip.out{opacity:0}
+@keyframes aaIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.aatip{animation:none}}
+/* phones held upright: masthead and tools on one row, so the page gets the height (keyboard help is not needed on a touch screen) */
+@media (pointer:coarse) and (max-width:600px){
+  html body #bHelp{display:none}
+  html body .bar{gap:6px 8px;padding:8px 8px 4px}
+  html body .bar .brand{flex:none}
+  html body .bar .brand .lgt{height:16px}
+  html body .bar .tools{gap:2px;flex-wrap:nowrap}
+  html body .bar .tools .ib{min-width:38px;min-height:40px;padding:0 6px}
+}
+/* phones held sideways and other short screens: one slim row of controls top and bottom, so the page is as large as it can be */
+@media (max-height:520px) and (orientation:landscape){
+  html body .bar{flex-wrap:nowrap;gap:8px;padding:4px 12px 2px}
+  html body .bar .meta,html body .bar .chip{display:none}
+  html body .bar .brand{flex:none}
+  html body .bar .brand .lgt{height:17px}
+  html body .tools{flex-wrap:nowrap;gap:3px}
+  html body .tools .ib,html body .ctl.rdr .ib{min-width:36px;min-height:36px;padding:0 6px}
+  html body .ib.wide span{display:none}
+  html body .ctl.rdr{flex-wrap:nowrap;gap:6px;padding:2px 10px 4px}
+  html body .rdr .nv{flex:1 1 auto;min-width:0;max-width:none}
+  html body .rdr .tl{width:auto;flex:none;gap:3px}
+  html body .rdr .tl .ib{flex:none}
+  html body .scrub{min-width:40px}
+  html body #slider{height:36px}
+  html body #bFirst,html body #bLast,html body #bHelp{display:none}
+  html body .stage{padding:2px 8px 0}
+}

@@ -205,7 +205,9 @@ o=vec4(c,1.);}`;
   let mv = Math.max(0, Math.min(100, +st.get('mvol', 70) || 0)), pan = null, gate = null, armed = false;
   if (mv < 20) mv = 60;  /* every opening is heard: a volume left near zero comes back at a normal level */
   const lev = () => .84 * (mv / 100) * (mv / 100);
-  const mUI = () => { if (gate && (live2() || !mOn)) gate.hidden = true; const b = $('#bMus'); if (b) { b.setAttribute('aria-pressed', mOn); b.title = 'Music and volume (N to play or stop)'; b.setAttribute('aria-label', 'Music and volume'); }
+  /* close the pop-up with a short fade; while it fades it still catches the phone's follow-up click, so the cover never turns by itself */
+  const gShut = () => { if (!gate || gate.hidden || gate.classList.contains('mgo')) return; gate.classList.add('mgo'); setTimeout(() => { gate.hidden = true; gate.classList.remove('mgo'); }, 380); };
+  const mUI = () => { if (gate && (live2() || !mOn)) gShut(); const b = $('#bMus'); if (b) { b.setAttribute('aria-pressed', mOn); b.title = 'Music and volume (N to play or stop)'; b.setAttribute('aria-label', 'Music and volume'); }
     if (pan) { pan.querySelector('.mpb').innerHTML = svg(mOn ? '<path d="M7 5h4v14H7zM14 5h4v14h-4z"/>' : '<path d="M7 5l12 7-12 7z"/>') + '<span>' + (mOn ? 'Stop' : 'Play') + '</span>'; pan.querySelector('input').value = mv; pan.querySelector('input').style.setProperty('--p', mv + '%'); pan.querySelector('output').textContent = mv + '%'; } if (pill) pill.lastChild.textContent = !mOn ? 'Play music' : live2() ? 'Stop music' : 'Tap for music'; };
   const vol = (v, t) => { if (!mg) return; const n = mc.currentTime; mg.gain.cancelScheduledValues(n); mg.gain.setTargetAtTime(v, n, t); };
   /* first tap, click or key anywhere lets the waiting music start */
@@ -215,18 +217,19 @@ o=vec4(c,1.);}`;
   const arm = () => { if (armed) return; armed = true; const T = ['touchend', 'click', 'pointerup', 'keydown'];
     const stop = () => { T.forEach(t => D.removeEventListener(t, go, true)); armed = false; };
     const done = () => { stop(); tries = 0; mSt = mc.currentTime; if (mOn) vol(lev(), 1.6); mUI(); };
-    const go = e => { if (!mOn || !mc) { stop(); if (gate) gate.hidden = true; return; } if (live2()) { done(); return; }
+    const go = e => { if (e.type === 'touchend' && e.cancelable && gate && !gate.hidden && gate.contains(e.target)) e.preventDefault();  /* no page turn from this tap */
+      if (!mOn || !mc) { stop(); gShut(); return; } if (live2()) { done(); return; }
       if (e.type === 'keydown' && /^(Tab|Shift|Control|Alt|Meta)$/.test(e.key)) return;
       gArm = true; setTimeout(() => { gArm = false; }, 900); unlock();
       let r; try { r = mc.resume(); } catch (x) {}
-      if (gate) gate.hidden = true;  /* the tap that starts the music always closes the pop-up at once: never a stuck screen */
+      gShut();  /* the tap that starts the music always closes the pop-up: never a stuck screen */
       Promise.resolve(r).catch(() => {}).then(() => setTimeout(() => { if (live2()) done(); else mUI(); }, 250)); };
     T.forEach(t => D.addEventListener(t, go, true)); };
   /* the browser is holding the sound back: ask for the one tap it needs. Any tap or key starts the music and closes this */
   const gateShow = () => { if (pdf) return; if (gate) { gate.hidden = false; return; }
     gate = D.createElement('div'); gate.className = 'mgate'; gate.setAttribute('role', 'dialog'); gate.setAttribute('aria-modal', 'true'); gate.setAttribute('aria-labelledby', 'mgT');
     gate.innerHTML = '<div class="mgc"><div class="mgi">' + svg(NOTE) + '</div><h2 id="mgT">Turn on the music</h2><p><i>Behind the WHEEL</i> comes with its own music. Tap anywhere to start it.</p><button type="button" class="mgb">' + svg('<path d="M7 5l12 7-12 7z"/>') + '<span>Play music</span></button><small>Change the volume any time with the \u266a\u00a0button.</small></div>';
-    gate.addEventListener('click', () => { gate.hidden = true; if (mc && mOn && !live2()) { unlock(); try { mc.resume(); } catch (e) {} } });
+    gate.addEventListener('click', e => { e.stopPropagation(); gShut(); if (mc && mOn && !live2()) { unlock(); try { mc.resume(); } catch (e) {} } });
     D.body.append(gate); try { gate.querySelector('.mgb').focus({preventScroll: true}); } catch (e) {} };
   const music = async auto => { if (mBusy) return;
     if (auto !== true && (gArm || (mOn && mc && !live2()))) { gArm = false; if (mc) mc.resume(); return; }  /* that touch was the one that started it */
@@ -265,6 +268,19 @@ o=vec4(c,1.);}`;
     music(true);  /* every opening starts with the music */
     const ui = () => { $('#bMot').setAttribute('aria-pressed', live()); $('#bMot').disabled = mm.matches; R.classList.toggle('still', !live()); };
     const mot = () => { if (mm.matches) return; motion = !motion; st.set('motion', motion); ui(); if (!motion) { nums.forEach(rest); sks.forEach(wipe); } lastV = ''; arrive(); };
+    if (!(D.fullscreenEnabled || D.webkitFullscreenEnabled)) { const f = $('#fs'); if (f) f.style.display = 'none'; }  /* iPhone: no full screen for pages */
+    /* phones: the text view (Aa) is the comfortable way to read a page on a small screen; point to it once per visit */
+    if (!pdf && matchMedia('(pointer:coarse)').matches && Math.min(innerWidth, innerHeight) <= 600) {
+      let tipDone = false; try { tipDone = !!sessionStorage.getItem('btw-aa'); } catch (e) {}
+      const tip = () => { if (tipDone) return; if (D.querySelector('.mgate:not([hidden]),.ov:not([hidden]),#lb:not([hidden])')) { setTimeout(tip, 700); return; }
+        const b = $('#bTxt'); if (!b || !b.offsetWidth) return; tipDone = true; try { sessionStorage.setItem('btw-aa', '1'); } catch (e) {}
+        const t = D.createElement('button'); t.type = 'button'; t.className = 'aatip'; t.innerHTML = '<b>Aa</b><span>Reading on a phone? Tap Aa for this page in large, easy text.</span>';
+        D.body.append(t); const r = b.getBoundingClientRect(); t.style.left = Math.max(8, Math.min(r.left - 6, innerWidth - t.offsetWidth - 8)) + 'px'; const c = $('.ctl'); t.style.bottom = Math.round(innerHeight - (c ? c.getBoundingClientRect().top : r.top) + 8) + 'px';  /* above the controls, never over them */
+        t.style.setProperty('--ax', Math.round(r.left + r.width / 2 - parseFloat(t.style.left)) + 'px');
+        const bye = () => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }; const tm = setTimeout(bye, 8000);
+        t.addEventListener('click', () => { clearTimeout(tm); t.remove(); text(); });
+        setTimeout(() => D.addEventListener('pointerdown', e => { if (!t.contains(e.target)) { clearTimeout(tm); bye(); } }, {once: true, capture: true}), 400); };
+      setTimeout(tip, 2200); }
     $('#bTxt').addEventListener('click', text); $('#bMot').addEventListener('click', mot); mm.addEventListener('change', () => { ui(); lastV = ''; arrive(); });
     window.addEventListener('keydown', e => { if (open || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || D.querySelector('.ov:not([hidden]),#lb:not([hidden])')) return; const k = e.key.toLowerCase(); if (k === 'x') text(); else if (k === 'v') mot(); else if (k === 'n') music(); });
     const dl = $('#hlp .keys'); if (dl) dl.insertAdjacentHTML('beforeend', '<dt><kbd>X</kbd></dt><dd>Text view: read an article in larger text</dd><dt><kbd>V</kbd></dt><dd>Movement on or off</dd><dt><kbd>N</kbd></dt><dd>Background music on or off</dd>');

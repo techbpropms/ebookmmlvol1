@@ -41,6 +41,21 @@ Owner: tech@bpropms.com (GitHub `techbpropms`). Custom domain via `CNAME`; DNS i
 - Links inside pages: `.pg a *, .pg button *{pointer-events:none}` lets taps reach the link, so the page-turn code
   does not swallow them (contents page, QR codes).
 
+## Phones, tablets and Mac: check after every change (editor's standing instruction)
+- Every change must also work as the mobile-friendly version. Test phone sizes as well as computers, in Safari's
+  engine first (iPhone upright and sideways, iPad, Mac Safari), then Android Chrome, Windows Chrome and Firefox.
+  Pass means: no sideways scrolling; the cover is still page 1 after the music tap; both toolbars fully on screen;
+  the page sits between them; contents, Aa text view and zoom work; the holding page, Sudoku and Story Board fit.
+  In the editor's workspace: `python3 /home/claude/btw/scripts/mobile_check.py [base-url]` (13 devices, report and
+  contact sheet in /home/claude/btw/work/mobile/), and `scripts/audit_controls.py <url>` for every control.
+- Music pop-up on phones: its `touchend` is cancelled and it fades out for 0.38 s, so the tap that starts the music
+  cannot also turn the cover (phones send a click after the touch to whatever is underneath). Keep both.
+- Phones upright: masthead and the five top tools share one row (keyboard help is hidden on touch screens).
+  Sideways phones and short screens: one slim row of controls top and bottom. Full screen is hidden where the
+  browser cannot do it (iPhone). These rules are at the end of `css/extras.css`.
+- The text view (Aa) is the comfortable way to read on a phone; a tip points to it once per visit. It is built from
+  the page text, so new pages appear there by themselves: check that new content reads well in it too.
+
 ## Downloads
 - `downloads/` holds the high-resolution PDF and the print files for Issue 01 (linked from the editorial
   team's email). Replace these files when the magazine changes; keep the same file names.
