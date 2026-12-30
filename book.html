@@ -175,6 +175,7 @@ body:not(.ready) .page{position:relative;width:min(100%,620px);aspect-ratio:210/
 .cxl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(15,auto);align-content:space-between;column-gap:1.3em;flex:1;min-height:0}
 .cxl a{display:grid;grid-template-columns:1.6em 2.55em minmax(0,1fr);gap:.6em;align-items:center;padding:.2em 0;border-top:1px solid var(--rule);color:inherit;text-decoration:none}
 .cxl li:nth-child(15) a,.cxl li:last-child a{border-bottom:1px solid var(--rule)}
+.cx .cxl a{padding:.1em 0} /* ebook: keeps the last contents row clear of the thank-you line */
 .cxl .n{font:600 1.2em/1 Oswald,sans-serif;color:#9aa0a7;text-align:right;font-variant-numeric:tabular-nums}
 .cxl .av{position:relative;width:2.55em;height:2.55em;display:block}
 .cxl .av img{width:2.55em;height:2.55em;border-radius:50%;object-fit:cover;object-position:50% 22%;display:block;border:.12em solid #fff;box-shadow:0 0 0 .08em var(--rb);box-sizing:border-box}
