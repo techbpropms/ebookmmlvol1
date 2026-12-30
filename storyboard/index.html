@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Marikar Story Board</title>
+<meta name="description" content="Drive through 117 years of the Marikar Group, in nineteen stops.">
+<link rel="canonical" href="https://mmlvol1.clpllp.in/storyboard/">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta property="og:title" content="The Marikar Story Board">
+<meta property="og:description" content="Drive through 117 years of the Marikar Group, in nineteen stops.">
+<meta property="og:url" content="https://mmlvol1.clpllp.in/storyboard/">
+<meta property="og:image" content="https://mmlvol1.clpllp.in/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#0f1012);--card:light-dark(#fff,#1a1c1f);--ink:light-dark(#16181b,#f1f1f2);--mute:light-dark(#5b5f66,#a5a9af);--line:light-dark(#d9d3c8,#33363b);--red:#c8102e;--asph:#24272b;--e1:#3f7a3a;--e2:#1f4f8f;--e3:#c8102e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hud{position:sticky;top:0;z-index:20;background:#16181b;color:#fff;border-bottom:4px solid var(--red)}
+.hud .in{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:14px}
+.plate{background:#fff;border-radius:7px;padding:4px 7px;line-height:0;flex:none}
+.plate img{height:34px;width:auto}
+.ttl{font:700 17px/1.1 Oswald,sans-serif;letter-spacing:.02em}
+.ttl small{display:block;font:500 11px/1.2 Inter,sans-serif;color:#c9cbcf;letter-spacing:0}
+.meters{margin-left:auto;display:flex;gap:16px;align-items:center}
+.m{text-align:right}
+.m b{display:block;font:600 22px/1 Oswald,sans-serif;font-variant-numeric:tabular-nums}
+.m span{font:500 10.5px/1 Inter,sans-serif;color:#c9cbcf}
+.fuel{width:96px;height:10px;border-radius:5px;background:#3a3d42;overflow:hidden;margin-top:5px}
+.fuel i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2c14e,var(--red));transition:width .4s}
+@media (max-width:560px){.ttl small,.m.st,.yl{display:none}.plate img{height:28px}.meters{gap:12px}.m b{font-size:19px}}
+</style>
+<header class="hud" aria-label="Your journey">
+  <div class="in">
+    <span class="plate"><img src="../img/marikar-group-logo.png" alt="Marikar Group"></span>
+    <div class="ttl">THE MARIKAR STORY BOARD<small>Behind the WHEEL · Issue 01</small></div>
+    <div class="meters">
+      <div class="m"><b id="yr">1910</b><span class="yl">year on the road</span></div>
+      <div class="m st"><b id="stp">0/19</b><span>stamps</span></div>
+      <div class="m"><b id="pts">0</b><span>points</span><div class="fuel" aria-hidden="true"><i id="fuel"></i></div></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero{background:#16181b;color:#fff;position:relative;overflow:hidden}
+.hero .in{max-width:1100px;margin:0 auto;padding:44px 16px 52px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(36px,5.6vw,58px);font-weight:700}
+.hero h1 em{font-style:normal;color:#ff4d63}
+.hero p{font:400 18px/1.5 "Source Serif 4",Georgia,serif;color:#d9dbde;margin:16px 0 22px;max-width:32em}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.how li{border:1px solid #4a4e54;border-radius:999px;padding:6px 12px;font-size:14px}
+.how b{color:#f2c14e}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:600;font-size:17px}
+.hero svg.map{width:100%;height:auto;display:block}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,#f2c14e 0 46px,transparent 46px 76px)}
+@media (max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr);padding-top:30px}}
+</style>
+<section class="hero">
+  <div class="in">
+    <div>
+      <h1>Drive through <em>117 years</em> of the Marikar Group</h1>
+      <p>From a store in the tea hills of Munnar in 1910 to a café back in the same hills, a true story told in nineteen stops. Scroll down the road and your vehicle drives with you.</p>
+      <ul class="how"><li><b>19</b> stops to stamp</li><li><b>3</b> pit-stop quizzes</li><li><b>1</b> hidden garage to open</li></ul>
+      <button class="go" id="start" type="button">Start the drive ↓</button>
+    </div>
+    <svg class="map" viewBox="0 0 520 330" role="img" aria-label="Map of the journey: Munnar, Thiruvananthapuram, Ernakulam, Nagercoil and Thanjavur joined by a winding road">
+      <rect width="520" height="330" rx="14" fill="#1f2226"/>
+      <path d="M60 40 C140 70 120 130 200 140 S330 110 360 170 S300 260 400 280 S470 250 480 210" fill="none" stroke="#3a3d42" stroke-width="22" stroke-linecap="round"/>
+      <path d="M60 40 C140 70 120 130 200 140 S330 110 360 170 S300 260 400 280 S470 250 480 210" fill="none" stroke="#f2c14e" stroke-width="2.5" stroke-dasharray="12 10" stroke-linecap="round"/>
+      <g font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#fff">
+        <circle cx="60" cy="40" r="9" fill="#3f7a3a" stroke="#fff" stroke-width="2.5"/><text x="78" y="36">Munnar · 1910</text>
+        <circle cx="200" cy="140" r="9" fill="#1f4f8f" stroke="#fff" stroke-width="2.5"/><text x="140" y="174">Thiruvananthapuram · 1940</text>
+        <circle cx="360" cy="170" r="9" fill="#1f4f8f" stroke="#fff" stroke-width="2.5"/><text x="378" y="160">Ernakulam</text>
+        <circle cx="400" cy="280" r="9" fill="#c8102e" stroke="#fff" stroke-width="2.5"/><text x="300" y="314">Nagercoil · Kanyakumari</text>
+        <circle cx="480" cy="210" r="9" fill="#c8102e" stroke="#fff" stroke-width="2.5"/><text x="400" y="192">Thanjavur · 2027</text>
+      </g>
+      <text x="22" y="312" font-family="Inter,sans-serif" font-size="10.5" fill="#8a8e94">Not to scale</text>
+    </svg>
+  </div>
+</section>
+
+<style>
+.trip{max-width:1100px;margin:0 auto;padding:30px 16px 10px;position:relative}
+.era-h{text-align:center;margin:22px 0 26px}
+.era-h small{display:inline-block;font:600 12px/1 Inter,sans-serif;color:#fff;padding:7px 12px;border-radius:999px;margin-bottom:10px}
+.era-h h2{font-size:clamp(30px,4.4vw,44px)}
+.era-h p{margin:8px auto 0;max-width:36em;color:var(--mute);font:400 17px/1.5 "Source Serif 4",serif}
+.lane{position:relative;padding:0 0 8px}
+.road{position:absolute;top:0;bottom:0;left:50%;width:92px;margin-left:-46px;background:var(--asph);border-radius:6px}
+.road::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:repeating-linear-gradient(180deg,#f2c14e 0 26px,transparent 26px 48px)}
+.stop{width:calc(50% - 46px);padding:0 26px 34px 0;position:relative}
+.stop.r{margin-left:auto;padding:0 0 34px 26px}
+.stop+.stop{margin-top:-180px}
+.stop .yr{position:absolute;top:18px;right:-77px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 Oswald,sans-serif;color:#fff;border:4px solid var(--bg);z-index:3;text-align:center}
+.stop.r .yr{left:-77px;right:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 26px rgba(22,24,27,.07);position:relative}
+.card .pic{display:block;width:100%;height:auto;aspect-ratio:200/112}
+.card .bd{padding:14px 18px 18px}
+.card .when{font:600 12px/1 Inter,sans-serif;letter-spacing:.02em}
+.card h3{font-size:23px;margin:6px 0 8px}
+.card p{margin:0;font:400 16px/1.55 "Source Serif 4",serif}
+.ph{position:relative}
+.stamp{position:absolute;bottom:-30px;right:14px;z-index:2;width:64px;height:64px;border-radius:50%;border:3px solid var(--red);color:var(--red);display:grid;place-items:center;text-align:center;font:700 10px/1.1 Oswald,sans-serif;letter-spacing:.04em;transform:rotate(-14deg) scale(0);opacity:0;background:rgba(255,255,255,.88);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.stamp b{display:block;font-size:15px}
+.got .stamp{transform:rotate(-14deg) scale(1);opacity:1}
+.car{position:sticky;top:46vh;z-index:4;display:block;width:64px;margin:0 auto}
+.car svg{display:block;width:64px;height:64px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.e1 .yr,.e1 .era-h small{background:var(--e1)} .e1 .when{color:var(--e1)}
+.e2 .yr,.e2 .era-h small{background:var(--e2)} .e2 .when{color:light-dark(var(--e2),#8fb8ff)}
+.e3 .yr,.e3 .era-h small{background:var(--e3)} .e3 .when{color:light-dark(var(--e3),#ff8d9d)}
+@media (max-width:760px){
+  .road{left:0;width:44px;margin-left:0}
+  .stop,.stop.r{width:auto;margin-left:0;padding:0 0 24px 58px}
+  .stop+.stop{margin-top:0}
+  .stop .yr,.stop.r .yr{left:-1px;right:auto;width:46px;height:46px;font-size:12px;border-width:3px}
+  .car{width:44px}.car svg{width:44px;height:44px}
+}
+</style>
+
+<style>
+.pit{margin:22px 0 34px;background:#16181b;color:#fff;border-radius:18px;padding:22px;position:relative;overflow:hidden;z-index:2}
+.pit::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:conic-gradient(#fff 25%,#16181b 0 50%,#fff 0 75%,#16181b 0) 0 0/12px 12px}
+.pit h3{font-size:26px;margin:10px 0 4px}
+.pit>p{color:#c9cbcf;margin:0 0 14px}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.q{background:#23262a;border-radius:12px;padding:14px}
+.q h4{margin:0 0 10px;font:600 15px/1.4 Inter,sans-serif}
+.q button{display:block;width:100%;text-align:left;min-height:44px;margin:0 0 7px;padding:9px 12px;border-radius:9px;border:1.5px solid #3e4248;background:#2b2e33;color:#fff;font-size:15px}
+.q button:hover:not(:disabled){border-color:#f2c14e}
+.q button.ok{background:#1d8a4c;border-color:#1d8a4c}
+.q button.no{background:#7a1020;border-color:#7a1020}
+.q button:disabled{cursor:default}
+.q .fb{margin:6px 0 0;font:400 14px/1.45 "Source Serif 4",serif;color:#e4e5e7;min-height:0}
+@media (max-width:860px){.qs{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.garage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 18px 16px}
+.garage button{min-height:56px;border-radius:9px;border:1.5px dashed var(--line);background:transparent;font:600 13px/1.25 Inter,sans-serif;padding:6px;color:var(--ink);perspective:400px}
+.garage button.open{border-style:solid;border-color:var(--e2);background:light-dark(#e9f0fa,#18263a)}
+.garage button small{display:block;font:500 11px/1.2 Inter,sans-serif;color:var(--mute);margin-top:3px}
+.gnote{padding:0 18px 16px;font:500 12.5px/1.4 Inter,sans-serif;color:var(--mute)}
+</style>
+
+<style>
+.finish{max-width:1100px;margin:0 auto;padding:10px 16px 60px}
+.fin{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fin .l{padding:28px}
+.fin .l h2{font-size:clamp(30px,4vw,42px)}
+.fin .l p{font:400 17px/1.55 "Source Serif 4",serif;margin:12px 0}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.nums div{border-top:3px solid var(--red);padding-top:8px}
+.nums b{display:block;font:700 34px/1 Oswald,sans-serif}
+.nums span{font-size:13px;color:var(--mute)}
+.fin .r{background:#16181b;color:#fff;padding:28px;display:grid;place-items:center;text-align:center}
+.badge{width:200px;height:200px;border-radius:50%;border:6px solid #f2c14e;display:grid;place-content:center;gap:4px;background:radial-gradient(circle at 50% 35%,#2f3338,#16181b)}
+.badge small{font:600 11px/1 Inter,sans-serif;color:#f2c14e;letter-spacing:.08em}
+.badge b{font:700 26px/1.05 Oswald,sans-serif}
+.badge span{font:600 34px/1 Oswald,sans-serif;color:#ff4d63}
+.fin .r p{color:#c9cbcf;margin:16px 0 14px;max-width:24em}
+.again{min-height:46px;padding:0 18px;border-radius:10px;border:1.5px solid #4a4e54;background:transparent;color:#fff;font-weight:600}
+.note{max-width:1100px;margin:0 auto;padding:0 16px 40px;font:500 12.5px/1.5 Inter,sans-serif;color:var(--mute)}
+.note a{color:light-dark(var(--red),#ff8d9d);font-weight:600;text-underline-offset:2px}
+@media (max-width:760px){.fin{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<main class="trip" id="trip"></main>
+
+<section class="finish" id="finish">
+  <div class="fin">
+    <div class="l">
+      <h2>You have reached 2027</h2>
+      <p>One hundred and seventeen years after H. O. L. Marikar opened for business in Munnar, the Group he founded is headed by Group CEO Zulfiquar Marikar and carried by a team that blends long experience with young energy.</p>
+      <div class="nums"><div><b>700</b><span>strong Marikar family</span></div><div><b>20+</b><span>sales points</span></div><div><b>21</b><span>service points</span></div></div>
+      <p style="font-size:15px;color:var(--mute)">Spread across Kerala and Tamil Nadu, for its automobile franchises.</p>
+    </div>
+    <div class="r">
+      <div class="badge" id="badge"><small>YOUR RANK</small><b id="rank">Learner’s licence</b><span id="score">0</span></div>
+      <p id="rankTxt">Collect stamps and answer the pit-stop quizzes to climb the ranks.</p>
+      <button class="again" id="again" type="button">Drive it again</button>
+    </div>
+  </div>
+</section>
+<p class="note">From <i>Behind the WHEEL</i>, Issue 01, October–December 2026, the house magazine of the Marikar Group, where the Story Board runs on pages 34 to 37. Facts are taken from the Marikar Group profile. Brand names are used as text only. <a href="../" target="_blank" rel="noopener">Read the magazine</a></p>
+
+<script>
+{
+  const ART = {
+    hills: '<rect width="200" height="112" fill="#dcebdc"/><circle cx="160" cy="26" r="11" fill="#f2c14e"/><path d="M0 64 Q40 34 82 58 T160 46 T200 54 V112 H0Z" fill="#8cbf95"/><path d="M0 82 Q50 56 100 76 T200 72 V112 H0Z" fill="#3f7a3a"/><g stroke="#295a27" stroke-width="2.2" fill="none" opacity=".55"><path d="M6 96 Q46 80 88 94"/><path d="M16 106 Q58 90 100 104"/><path d="M112 94 Q150 80 194 90"/><path d="M120 106 Q160 92 198 100"/></g><rect x="118" y="52" width="28" height="18" fill="#f6efe2"/><path d="M114 53 L132 42 L150 53Z" fill="#c8102e"/><rect x="128" y="60" width="7" height="10" fill="#6b3f1f"/><path d="M30 30 q8 -6 16 0 q8 -6 16 0" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>',
+    store: '<rect width="200" height="112" fill="#efe4d0"/><rect x="0" y="92" width="200" height="20" fill="#cdb896"/><rect x="34" y="22" width="132" height="72" fill="#f8f2e6" stroke="#6b3f1f" stroke-width="2"/><rect x="34" y="22" width="132" height="15" fill="#16181b"/><text x="100" y="33" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="10" fill="#f2c14e" letter-spacing="1">MARIKAR &amp; CO. LTD.</text><g><path d="M30 38 h140 l-8 10 h-124z" fill="#c8102e"/><path d="M44 38 h12 l-2 10 h-12zM68 38 h12 l-2 10 h-12zM92 38 h12 l-2 10 h-12zM116 38 h12 l-2 10 h-12zM140 38 h12 l-2 10 h-12z" fill="#fff"/></g><rect x="44" y="54" width="40" height="34" fill="#cfe6f5" stroke="#6b3f1f" stroke-width="1.5"/><rect x="116" y="54" width="40" height="34" fill="#cfe6f5" stroke="#6b3f1f" stroke-width="1.5"/><circle cx="57" cy="76" r="8" fill="none" stroke="#16181b" stroke-width="4"/><rect x="68" y="66" width="9" height="18" fill="#c8102e"/><rect x="121" y="72" width="10" height="12" fill="#3f7a3a"/><rect x="134" y="66" width="10" height="18" fill="#f2c14e"/><rect x="92" y="58" width="16" height="34" fill="#6b3f1f"/>',
+    truck: '<rect width="200" height="112" fill="#e3e9e1"/><rect y="88" width="200" height="24" fill="#8a8f94"/><path d="M0 99 H200" stroke="#f2c14e" stroke-width="2" stroke-dasharray="12 9"/><rect x="34" y="40" width="78" height="40" rx="2" fill="#3f7a3a" stroke="#16181b" stroke-width="2"/><path d="M112 52 h30 l14 16 v14 h-44z" fill="#2f5e2c" stroke="#16181b" stroke-width="2"/><rect x="120" y="56" width="18" height="12" fill="#cfe6f5"/><rect x="30" y="78" width="130" height="6" fill="#16181b"/><circle cx="58" cy="86" r="11" fill="#16181b"/><circle cx="58" cy="86" r="4" fill="#ccc"/><circle cx="138" cy="86" r="11" fill="#16181b"/><circle cx="138" cy="86" r="4" fill="#ccc"/><rect x="156" y="70" width="6" height="8" fill="#f2c14e"/>',
+    car30: '<rect width="200" height="112" fill="#e6e1ea"/><rect y="88" width="200" height="24" fill="#8a8f94"/><path d="M0 99 H200" stroke="#f2c14e" stroke-width="2" stroke-dasharray="12 9"/><path d="M30 78 q4 -16 22 -18 l12 -14 h44 l12 14 h36 q14 2 16 18z" fill="#16181b"/><path d="M68 48 h18 v12 h-26zM90 48 h16 l10 12 h-26z" fill="#cfe6f5"/><path d="M26 80 q10 -14 26 -4 M120 80 q12 -14 30 -4" stroke="#16181b" stroke-width="6" fill="none"/><circle cx="48" cy="84" r="11" fill="#2b2e33" stroke="#16181b" stroke-width="2"/><circle cx="48" cy="84" r="4" fill="#ddd"/><circle cx="140" cy="84" r="11" fill="#2b2e33" stroke="#16181b" stroke-width="2"/><circle cx="140" cy="84" r="4" fill="#ddd"/><circle cx="166" cy="66" r="4.5" fill="#f2c14e" stroke="#16181b"/>',
+    bike: '<rect width="200" height="112" fill="#f0e6dc"/><rect y="90" width="200" height="22" fill="#8a8f94"/><circle cx="62" cy="80" r="18" fill="none" stroke="#16181b" stroke-width="5"/><circle cx="142" cy="80" r="18" fill="none" stroke="#16181b" stroke-width="5"/><path d="M62 80 L88 56 H124 L142 80 M100 56 L108 80 H76" stroke="#16181b" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M90 48 q16 -10 34 0 v8 h-34z" fill="#c8102e" stroke="#16181b" stroke-width="2"/><path d="M70 50 h20" stroke="#6b3f1f" stroke-width="6" stroke-linecap="round"/><path d="M124 46 l10 -10 h10" stroke="#16181b" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="146" cy="42" r="4.5" fill="#f2c14e" stroke="#16181b"/><path d="M60 72 a10 10 0 0 1 -14 4" stroke="#bbb" stroke-width="2" fill="none"/>',
+    office: '<rect width="200" height="112" fill="#dde6f2"/><rect y="94" width="200" height="18" fill="#b9b2a6"/><rect x="46" y="38" width="108" height="56" fill="#f6f2ea" stroke="#1f4f8f" stroke-width="2"/><path d="M40 40 L100 16 L160 40Z" fill="#1f4f8f"/><circle cx="100" cy="30" r="6" fill="#fff" stroke="#1f4f8f" stroke-width="1.5"/><path d="M100 26 v4 h3" stroke="#1f4f8f" stroke-width="1.3" fill="none"/><g fill="#1f4f8f"><rect x="54" y="46" width="6" height="48"/><rect x="74" y="46" width="6" height="48"/><rect x="120" y="46" width="6" height="48"/><rect x="140" y="46" width="6" height="48"/></g><rect x="90" y="64" width="20" height="30" fill="#6b3f1f"/><g stroke="#3f7a3a" stroke-width="4" fill="none" stroke-linecap="round"><path d="M20 94 V58"/><path d="M180 94 V62"/></g><g fill="#3f7a3a"><path d="M20 58 q-14 -4 -18 4 q10 -2 18 -4 q-4 -14 -14 -14 q8 6 14 14 q6 -12 16 -12 q-10 4 -16 12 q12 -2 16 6 q-8 -6 -16 -6z"/><path d="M180 62 q-14 -4 -18 4 q10 -2 18 -4 q-4 -14 -14 -14 q8 6 14 14 q6 -12 16 -12 q-10 4 -16 12 q12 -2 16 6 q-8 -6 -16 -6z"/></g>',
+    wheel: '<rect width="200" height="112" fill="#e2e8f2"/><circle cx="100" cy="58" r="38" fill="none" stroke="#16181b" stroke-width="9"/><circle cx="100" cy="58" r="10" fill="#1f4f8f" stroke="#16181b" stroke-width="3"/><path d="M100 68 V93 M90 54 L64 46 M110 54 L136 46" stroke="#16181b" stroke-width="7" stroke-linecap="round"/><g font-family="Oswald,sans-serif" font-weight="700" font-size="10" fill="#1f4f8f" text-anchor="middle"><text x="28" y="40">FOUNDER</text><text x="28" y="54">1910–1944</text><text x="172" y="40">HASSAN</text><text x="172" y="54">THEN HABEEB</text></g>',
+    sedan: '<rect width="200" height="112" fill="#e8e2d6"/><rect y="88" width="200" height="24" fill="#8a8f94"/><path d="M0 99 H200" stroke="#f2c14e" stroke-width="2" stroke-dasharray="12 9"/><path d="M28 80 q0 -16 18 -18 q12 -22 44 -22 h18 q30 0 42 22 q22 2 22 18z" fill="#f5f3ee" stroke="#16181b" stroke-width="2.5"/><path d="M60 60 q8 -14 28 -14 v14z M94 46 h12 q20 0 28 14 h-40z" fill="#cfe6f5" stroke="#16181b" stroke-width="1.5"/><circle cx="58" cy="82" r="11" fill="#2b2e33"/><circle cx="58" cy="82" r="4" fill="#ddd"/><circle cx="144" cy="82" r="11" fill="#2b2e33"/><circle cx="144" cy="82" r="4" fill="#ddd"/><g transform="translate(160 14)"><path d="M6 0 h16 v10 q0 10 -8 12 q-8 -2 -8 -12z" fill="#f2c14e" stroke="#16181b" stroke-width="1.5"/><rect x="11" y="22" width="6" height="6" fill="#f2c14e"/><rect x="6" y="28" width="16" height="4" fill="#16181b"/></g>',
+    factory: '<rect width="200" height="112" fill="#e7e3ee"/><rect y="94" width="200" height="18" fill="#9aa0a6"/><path d="M20 94 V54 l26 -14 v14 l26 -14 v14 l26 -14 v54z" fill="#1f4f8f"/><rect x="104" y="30" width="10" height="64" fill="#16181b"/><path d="M108 28 q6 -10 0 -16 q-6 -8 2 -14" stroke="#9aa0a6" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#cfe6f5"><rect x="28" y="66" width="10" height="10"/><rect x="48" y="66" width="10" height="10"/><rect x="68" y="66" width="10" height="10"/></g><circle cx="138" cy="84" r="10" fill="none" stroke="#16181b" stroke-width="3.5"/><circle cx="178" cy="84" r="10" fill="none" stroke="#16181b" stroke-width="3.5"/><path d="M138 84 l14 -14 h16 l10 14 M154 70 l4 14" stroke="#16181b" stroke-width="3" fill="none"/><path d="M150 64 q10 -6 18 0 v6 h-18z" fill="#c8102e"/><text x="158" y="40" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="11" fill="#1f4f8f">CHENNAI</text>',
+    garage: '<rect width="200" height="112" fill="#e6e9ee"/><rect y="92" width="200" height="20" fill="#9aa0a6"/><circle cx="46" cy="82" r="14" fill="#16181b"/><circle cx="46" cy="82" r="5" fill="#ccc"/><circle cx="84" cy="88" r="8" fill="#16181b"/><path d="M30 76 V58 h22 l6 -14 h10 v20 h22 v20 h-6" fill="#3f7a3a" stroke="#16181b" stroke-width="2"/><rect x="54" y="48" width="10" height="12" fill="#cfe6f5"/><path d="M118 84 V56 q0 -12 14 -12 h34 q10 0 10 12 v28z" fill="#f2c14e" stroke="#16181b" stroke-width="2"/><path d="M124 60 h22 v14 h-22z" fill="#cfe6f5"/><path d="M150 50 h20 v24 h-20z" fill="#16181b"/><circle cx="126" cy="88" r="7" fill="#16181b"/><circle cx="168" cy="88" r="7" fill="#16181b"/>',
+    blood: '<rect width="200" height="112" fill="#f6e3e5"/><path d="M100 14 C100 14 70 50 70 70 a30 30 0 0 0 60 0 C130 50 100 14 100 14z" fill="#c8102e"/><path d="M100 82 l-11 -10 a6 6 0 0 1 11 -7 a6 6 0 0 1 11 7z" fill="#fff"/><path d="M82 52 q-4 10 0 18" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/><g fill="#c8102e" opacity=".35"><circle cx="40" cy="30" r="6"/><circle cx="160" cy="80" r="8"/><circle cx="164" cy="28" r="4"/></g>',
+    honda: '<rect width="200" height="112" fill="#f4e6e3"/><rect y="92" width="200" height="20" fill="#9aa0a6"/><path d="M28 84 Q28 60 54 58 H74 Q82 58 82 68 V84 Z" fill="#c8102e" stroke="#16181b" stroke-width="2"/><rect x="44" y="50" width="34" height="8" rx="4" fill="#16181b"/><rect x="74" y="78" width="26" height="6" fill="#16181b"/><path d="M96 84 L104 44 H112 L106 84 Z" fill="#c8102e" stroke="#16181b" stroke-width="2"/><path d="M108 44 L110 34 M100 34 H120" stroke="#16181b" stroke-width="3.5" stroke-linecap="round"/><circle cx="116" cy="41" r="4" fill="#f2c14e" stroke="#16181b"/><path d="M92 84 q12 -14 24 0" stroke="#c8102e" stroke-width="5" fill="none"/><circle cx="46" cy="86" r="10" fill="#16181b"/><circle cx="46" cy="86" r="4" fill="#ccc"/><circle cx="104" cy="86" r="10" fill="#16181b"/><circle cx="104" cy="86" r="4" fill="#ccc"/><rect x="134" y="40" width="50" height="36" rx="6" fill="#16181b"/><rect x="148" y="32" width="18" height="10" rx="2" fill="#16181b"/><circle cx="159" cy="58" r="12" fill="#4a4e54" stroke="#cfe6f5" stroke-width="3"/><circle cx="159" cy="58" r="4.5" fill="#cfe6f5"/><rect x="172" y="45" width="8" height="5" fill="#c8102e"/>',
+    signs: '<rect width="200" height="112" fill="#e4e9ee"/><path d="M0 112 L80 44 H120 L200 112Z" fill="#8a8f94"/><path d="M100 50 V112" stroke="#f2c14e" stroke-width="3" stroke-dasharray="10 8"/><rect x="30" y="30" width="5" height="66" fill="#16181b"/><rect x="165" y="30" width="5" height="66" fill="#16181b"/><g fill="#1d8a4c"><path d="M4 20 h56 l8 7 l-8 7 h-56z"/><path d="M4 38 h56 l8 7 l-8 7 h-56z"/><path d="M4 56 h56 l8 7 l-8 7 h-56z"/><path d="M196 20 h-56 l-8 7 l8 7 h56z"/><path d="M196 38 h-56 l-8 7 l8 7 h56z"/><path d="M196 56 h-56 l-8 7 l8 7 h56z"/></g><g font-family="Oswald,sans-serif" font-weight="700" font-size="8" fill="#fff"><text x="8" y="30">SKODA 2002</text><text x="8" y="48">NISSAN 2011</text><text x="8" y="66">FIAT 2013</text><text x="143" y="30">PORSCHE 2009</text><text x="143" y="48">VESPA 2012</text><text x="143" y="66">BENELLI 2016</text></g>',
+    sapling: '<rect width="200" height="112" fill="#e3efe0"/><rect y="88" width="200" height="24" fill="#6b4a2f"/><path d="M60 88 V56" stroke="#3f7a3a" stroke-width="4"/><path d="M60 64 q-22 -4 -24 -22 q20 0 24 22z M60 58 q20 -6 24 -26 q-22 2 -24 26z" fill="#3f7a3a"/><path d="M42 88 q18 -10 36 0" fill="#4a3220"/><path d="M118 80 q2 -12 14 -12 l8 -10 h28 l8 10 q12 2 12 12z" fill="#c8102e" stroke="#16181b" stroke-width="2"/><circle cx="134" cy="82" r="7" fill="#16181b"/><circle cx="174" cy="82" r="7" fill="#16181b"/><text x="100" y="30" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="16" fill="#3f7a3a">1 VEHICLE = 1 TREE</text>',
+    plate: '<rect width="200" height="112" fill="#efe9dc"/><ellipse cx="100" cy="66" rx="64" ry="30" fill="#c9a56a"/><ellipse cx="100" cy="62" rx="52" ry="22" fill="#dcbd86"/><path d="M60 62 q40 -10 80 0" stroke="#b58c4e" stroke-width="1.5" fill="none"/><path d="M64 70 q36 -8 72 0" stroke="#b58c4e" stroke-width="1.5" fill="none"/><g fill="#3f7a3a"><path d="M150 26 q16 -2 22 10 q-14 4 -22 -10z"/><path d="M40 30 q-16 0 -20 12 q14 2 20 -12z"/></g><text x="100" y="106" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="12" fill="#3f7a3a" letter-spacing="2">QUDRAT</text>',
+    bigwing: '<rect width="200" height="112" fill="#e7e7ea"/><rect y="92" width="200" height="20" fill="#8a8f94"/><circle cx="58" cy="80" r="17" fill="#16181b"/><circle cx="58" cy="80" r="7" fill="#9aa0a6"/><circle cx="148" cy="80" r="17" fill="#16181b"/><circle cx="148" cy="80" r="7" fill="#9aa0a6"/><path d="M58 80 L84 56 H120 L148 80" stroke="#16181b" stroke-width="5" fill="none"/><path d="M78 60 q10 -22 40 -22 q20 0 30 14 l-8 12 h-56z" fill="#c8102e" stroke="#16181b" stroke-width="2"/><path d="M122 40 l18 -10" stroke="#16181b" stroke-width="4" stroke-linecap="round"/><path d="M140 44 q12 4 16 12" stroke="#cfe6f5" stroke-width="6" fill="none"/><path d="M60 60 h18" stroke="#16181b" stroke-width="6" stroke-linecap="round"/>',
+    year26: '<rect width="200" height="112" fill="#f3e4e6"/><g transform="translate(26 16)"><path d="M10 0 h28 v20 q0 18 -14 22 q-14 -4 -14 -22z" fill="#f2c14e" stroke="#16181b" stroke-width="2"/><path d="M10 6 h-8 q0 12 10 14 M38 6 h8 q0 12 -10 14" stroke="#16181b" stroke-width="2.5" fill="none"/><rect x="19" y="42" width="10" height="10" fill="#f2c14e" stroke="#16181b"/><rect x="10" y="52" width="28" height="8" fill="#16181b"/><text x="24" y="76" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="9" fill="#16181b">GLOBAL</text><text x="24" y="86" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="9" fill="#16181b">AWARD</text></g><g transform="translate(86 24)"><rect x="0" y="12" width="36" height="48" rx="4" fill="#1d8a7a" stroke="#16181b" stroke-width="2"/><path d="M8 12 v-8 h14 l10 8" fill="#1d8a7a" stroke="#16181b" stroke-width="2"/><rect x="6" y="26" width="24" height="18" fill="#fff"/><text x="18" y="38" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="7" fill="#1d8a7a">OIL</text></g><g transform="translate(140 22)"><rect x="0" y="0" width="4" height="70" fill="#16181b"/><path d="M4 2 h36 v24 h-36z" fill="#fff" stroke="#16181b"/><path d="M4 2 h9 v6 h-9zM22 2 h9 v6 h-9zM13 8 h9 v6 h-9zM31 8 h9 v6 h-9zM4 14 h9 v6 h-9zM22 14 h9 v6 h-9zM13 20 h9 v6 h-9zM31 20 h9 v6 h-9z" fill="#16181b"/><text x="20" y="44" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="9" fill="#c8102e">PIT STOP</text></g>',
+    cafe: '<rect width="200" height="112" fill="#dcebdc"/><path d="M0 58 Q40 30 82 52 T160 40 T200 48 V112 H0Z" fill="#8cbf95"/><path d="M0 78 Q50 52 100 72 T200 68 V112 H0Z" fill="#3f7a3a"/><g stroke="#295a27" stroke-width="2" fill="none" opacity=".5"><path d="M6 94 Q46 78 88 92"/><path d="M120 92 Q160 78 196 88"/></g><path d="M70 50 h52 v20 q0 22 -26 24 q-26 -2 -26 -24z" fill="#fff" stroke="#16181b" stroke-width="2.5"/><path d="M122 56 q16 0 14 12 q-2 10 -16 8" stroke="#16181b" stroke-width="3" fill="none"/><text x="96" y="70" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="13" fill="#c8102e">1925</text><path d="M86 42 q-6 -8 0 -16 M98 40 q-6 -8 0 -16 M110 42 q-6 -8 0 -16" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="96" cy="98" rx="40" ry="5" fill="#16181b" opacity=".25"/>',
+    tanjore: '<rect width="200" height="112" fill="#f3e9dc"/><rect y="94" width="200" height="18" fill="#c9b08a"/><path d="M54 94 V80 h10 V68 h8 V56 h8 V44 h8 V32 h6 V24 h12 v8 h6 v12 h8 v12 h8 v12 h8 v12 h10 v14z" fill="#b5833f" stroke="#6b4a2f" stroke-width="1.5"/><path d="M96 24 q4 -10 8 0z" fill="#f2c14e"/><g stroke="#6b4a2f" stroke-width="1" opacity=".6"><path d="M64 74 h72 M72 62 h56 M80 50 h40 M88 38 h24"/></g><path d="M146 86 q2 -10 12 -10 l6 -8 h22 l6 8 q8 2 8 10z" fill="#16181b"/><circle cx="160" cy="88" r="6" fill="#16181b" stroke="#fff"/><circle cx="190" cy="88" r="6" fill="#16181b" stroke="#fff"/>'
+  };
+  const VEH = [
+    '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#3f7a3a"/><rect x="12" y="24" width="24" height="16" rx="1" fill="#f6efe2"/><path d="M36 28 h9 l6 7 v6 h-15z" fill="#f6efe2"/><circle cx="20" cy="43" r="5" fill="#16181b"/><circle cx="44" cy="43" r="5" fill="#16181b"/></svg>',
+    '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1f4f8f"/><path d="M10 42 q0 -8 8 -9 q5 -10 14 -10 h4 q10 0 14 10 q8 1 8 9z" fill="#f6f2ea"/><circle cx="20" cy="43" r="5" fill="#16181b"/><circle cx="44" cy="43" r="5" fill="#16181b"/></svg>',
+    '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#c8102e"/><circle cx="20" cy="42" r="7" fill="none" stroke="#fff" stroke-width="3"/><circle cx="46" cy="42" r="7" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 42 l9 -11 h10 l7 11 M30 31 l-3 -6 h-4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'
+  ];
+  const ERAS = [
+    {id: 'e1', tag: 'Era one · 1910–1939', title: 'The hills', blurb: 'A store in the tea country of Munnar learns the trade of wheels.'},
+    {id: 'e2', tag: 'Era two · 1940–1999', title: 'The capital', blurb: 'From Thiruvananthapuram, a family company builds a dealership name trusted for decades.'},
+    {id: 'e3', tag: 'Era three · 2000–2027', title: 'New roads', blurb: 'New brands, new businesses and a return to where it all began.'}
+  ];
+  const STOPS = [
+    {e: 0, y: '1910', when: '1910 · Munnar', h: 'Where the road begins', art: 'hills', t: 'H. O. L. Marikar, an entrepreneur who was also a social reformer and an educationist, starts in business in the hill station of Munnar.'},
+    {e: 0, y: '1925', when: '1925 · Munnar', h: 'A store with a difference', art: 'store', t: 'He corporatises the business as Marikar and Company Ltd., a joint stock company. Its departmental store serves every need of the tea estates and their Scottish planters, and deals in automobile spare parts from the very start.'},
+    {e: 0, y: '1930', when: '1930', h: 'The first franchise', art: 'truck', t: 'Marikar and Company takes up the franchise for International Trucks.'},
+    {e: 0, y: '1934', when: '1934', h: 'Enter Ford', art: 'car30', t: 'The franchise for Ford cars and trucks follows.'},
+    {e: 0, y: '1938', when: '1938', h: 'The Royal Enfield story begins', art: 'bike', t: 'Marikar begins importing and selling Royal Enfield motorcycles, the start of a bond with the brand that has lasted ever since.'},
+    {e: 1, y: '1940', when: '1940 · Thiruvananthapuram', h: 'Marikar (Motors) Ltd. is born', art: 'office', t: 'A new private limited company takes over the automobile business, with its head office in Thiruvananthapuram, then the capital of the State of Travancore, and sets out to build a network of branches.'},
+    {e: 1, y: '1944', when: '1944', h: 'The family takes the wheel', art: 'wheel', t: 'After the founder’s death, his second son Hassan Marikar manages the company’s affairs, followed by his third son Habeeb Marikar. Both steer it to still greater heights.'},
+    {e: 1, y: '1945', when: '1945', h: 'One of India’s first three', art: 'sedan', t: 'Marikar (Motors) Ltd. is appointed one of the first three Hindustan Motors dealers in the country, and goes on to win Best Dealer awards over the next six decades.'},
+    {e: 1, y: '1950s', when: 'Late 1950s · Chennai', h: 'Royal Enfield, made in India', art: 'factory', t: 'When Royal Enfield sets up its plant in Chennai, Marikar (Motors) Ltd. is appointed its dealer for Kerala and part of Tamil Nadu.'},
+    {e: 1, y: '1995', when: '1995', h: 'Blood Donors Forum', art: 'blood', t: 'The Marikar Blood Donors Forum begins providing voluntary donors to leading hospitals. It has consistently been awarded by the IMA and the Red Cross Society for promoting voluntary blood donation.'},
+    {e: 1, y: '★', when: 'Over the decades', h: 'A garage of many names', art: 'garage', t: 'Tractors, three-wheelers, scooters, cars and heavy trucks: the Group has handled them all. Tap each badge to open the garage.', garage: true},
+    {e: 2, y: '2001', when: '2001', h: 'Honda, and a step beyond wheels', art: 'honda', t: 'The Honda Motorcycle & Scooter franchise opens in Thiruvananthapuram district, reaching Kanyakumari in 2007. The same year the Group begins distributing and servicing Canon office automation, imaging and lifestyle products across Kerala.'},
+    {e: 2, y: '2002', when: '2002–2016', h: 'New badges on the road', art: 'signs', t: 'Skoda in Kerala (2002), Porsche in Ernakulam (2009), Nissan in Thiruvananthapuram (2011), Vespa in Ernakulam, Kottayam and Thrissur (2012), Fiat in Kottayam (2013) and Benelli in Ernakulam (2016).'},
+    {e: 2, y: '2014', when: '2014', h: 'Forests Forever', art: 'sapling', t: 'With the Kerala Forest Department, the Group pledges a sapling of an indigenous or endemic tree for every vehicle it retails, planted with customers, students and the public.'},
+    {e: 2, y: '2022', when: '2022 · Thiruvananthapuram', h: 'Made by Marikar', art: 'plate', t: 'The Group moves into manufacturing, with a unit for environmentally friendly, biodegradable tableware under the brand Qudrat.'},
+    {e: 2, y: '2023', when: '2023 · Nagercoil', h: 'Going premium', art: 'bigwing', t: 'Honda BigWing opens in Nagercoil, strengthening the Group in premium motorcycles.'},
+    {e: 2, y: '2026', when: '2026', h: 'A year of firsts', art: 'year26', t: 'PETRONAS lubricants distribution across South Kerala, the Nissan Global Award 2026, and Kerala’s first Royal Enfield Pit Stop Bay at Thiruvananthapuram.'},
+    {e: 2, y: '↺', when: 'Full circle · Munnar', h: 'Back to the hills', art: 'cafe', t: 'Munnar was never forgotten. With the opening of 1925 – The Planters’ Café, the Marikar Group returns to the town where its story began: a circle that has taken more than a hundred years to complete.'},
+    {e: 2, y: '2027', when: '2027 · Tamil Nadu', h: 'Onward to Thanjavur', art: 'tanjore', t: 'Nissan operations extend to Thanjavur in Tamil Nadu.'}
+  ];
+  const GARAGE = [['Fordson', 'tractors'], ['Escorts', 'tractors'], ['Ford & New Holland', 'tractors'], ['API', 'three-wheelers'], ['KAL', 'three-wheelers'], ['Jaya', 'three-wheelers'], ['Hero Puch', 'scooterettes'], ['Lambretta', 'scooters'], ['LML Vespa', 'scooters'], ['Mitsubishi', 'cars'], ['Reva', 'electric cars'], ['Premier', 'light commercials'], ['Bedford', 'heavy commercials'], ['Hindustan', 'heavy commercials'], ['Isuzu', 'heavy commercials']];
+  const QUIZ = [
+    [
+      {q: 'In which town did H. O. L. Marikar start in business in 1910?', o: ['Kochi', 'Munnar', 'Kollam'], a: 1, f: 'Munnar, in the tea country of the Western Ghats.'},
+      {q: 'Whom did Marikar and Company’s store serve?', o: ['Tea estates and their planters', 'Railway workers', 'Fishing harbours'], a: 0, f: 'It catered to every need of the tea estates and their Scottish planters.'},
+      {q: 'Which franchise came first?', o: ['Ford', 'Royal Enfield', 'International Trucks'], a: 2, f: 'International Trucks in 1930, then Ford in 1934 and Royal Enfield in 1938.'}
+    ],
+    [
+      {q: 'Where did Marikar (Motors) Ltd. set up its head office in 1940?', o: ['Thiruvananthapuram', 'Madras', 'Munnar'], a: 0, f: 'Thiruvananthapuram, then the capital of the State of Travancore.'},
+      {q: 'In 1945 Marikar became one of India’s first three dealers for…', o: ['Tata', 'Hindustan Motors', 'Bajaj'], a: 1, f: 'Hindustan Motors, and Best Dealer awards followed for six decades.'},
+      {q: 'Since when has the Blood Donors Forum been active?', o: ['1985', '2005', '1995'], a: 2, f: 'Since 1995, providing voluntary donors to leading hospitals.'}
+    ],
+    [
+      {q: 'What does Forests Forever promise for every vehicle the Group retails?', o: ['One sapling planted', 'One free service', 'One helmet'], a: 0, f: 'A sapling of an indigenous or endemic tree, since 2014.'},
+      {q: 'What does the Group make under the Qudrat brand?', o: ['Seat covers', 'Biodegradable tableware', 'Lubricants'], a: 1, f: 'Environmentally friendly, biodegradable tableware, since 2022.'},
+      {q: 'What is the café that brought the Group back to Munnar called?', o: ['The Tea Estate Café', 'Hillside 1910', '1925 – The Planters’ Café'], a: 2, f: '1925 – The Planters’ Café: a circle of more than a hundred years.'}
+    ]
+  ];
+
+  const KEY = 'btw-storyboard-01b';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+  let S = Object.assign({stamps: [], quiz: {}, garage: []}, load());
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const $ = id => document.getElementById(id);
+
+  /* build the road */
+  let html = '', n = 0;
+  ERAS.forEach((E, ei) => {
+    const stops = STOPS.map((s, i) => [s, i]).filter(([s]) => s.e === ei);
+    html += '<section class="era ' + E.id + '" data-era="' + ei + '"><div class="era-h"><small>' + esc(E.tag) + '</small><h2>' + esc(E.title) + '</h2><p>' + esc(E.blurb) + '</p></div>';
+    html += '<div class="lane"><div class="road" aria-hidden="true"><span class="car" data-car="' + ei + '">' + VEH[ei] + '</span></div>';
+    stops.forEach(([s, i]) => {
+      const side = n++ % 2 ? ' r' : '';
+      html += '<article class="stop' + side + '" data-i="' + i + '" data-y="' + esc(s.y) + '"><span class="yr" aria-hidden="true">' + esc(s.y) + '</span><div class="card">' +
+        '<div class="ph"><svg class="pic" viewBox="0 0 200 112" role="img" aria-label="' + esc(s.h) + '">' + ART[s.art] + '</svg>' +
+        '<span class="stamp" aria-hidden="true"><span><b>' + esc(s.y === '★' || s.y === '↺' ? '✓' : s.y) + '</b>STAMPED</span></span></div>' +
+        '<div class="bd"><span class="when">' + esc(s.when) + '</span><h3>' + esc(s.h) + '</h3><p>' + esc(s.t) + '</p></div>' +
+        (s.garage ? '<div class="garage">' + GARAGE.map((g, k) => '<button type="button" data-g="' + k + '" aria-label="Open badge ' + (k + 1) + '">?</button>').join('') + '</div><p class="gnote" id="gnote">0 of 15 opened · 15 bonus points when the garage is full</p>' : '') +
+        '</div></article>';
+    });
+    html += '</div><div class="pit" data-pit="' + ei + '"><p style="font:600 12px Inter,sans-serif;color:#f2c14e;margin:14px 0 0">PIT STOP ' + (ei + 1) + ' OF 3</p><h3>Quick quiz: ' + esc(E.title) + '</h3><p>Ten points for each right answer. One try per question.</p><div class="qs">' +
+      QUIZ[ei].map((q, qi) => '<div class="q" data-q="' + ei + '-' + qi + '"><h4>' + esc(q.q) + '</h4>' + q.o.map((o, oi) => '<button type="button" data-o="' + oi + '">' + esc(o) + '</button>').join('') + '<p class="fb" aria-live="polite"></p></div>').join('') +
+      '</div></div></section>';
+  });
+  $('trip').innerHTML = html;
+
+  /* scoring */
+  const points = () => S.stamps.length * 5 + Object.values(S.quiz).filter(v => v.ok).length * 10 + (S.garage.length === GARAGE.length ? 15 : 0);
+  const MAX = STOPS.length * 5 + 9 * 10 + 15;
+  const RANKS = [[0, 'Learner’s licence', 'Keep driving: every stop you reach and every question you get right moves you up.'], [80, 'Road captain', 'You know the road well. A few more stamps or right answers make you a Heritage driver.'], [150, 'Heritage driver', 'You know the Marikar story like family. Pass the road on to a colleague.']];
+  const hud = () => {
+    const p = points();
+    $('pts').textContent = p; $('stp').textContent = S.stamps.length + '/' + STOPS.length;
+    $('fuel').style.width = Math.round(p / MAX * 100) + '%';
+    const r = RANKS.filter(r => p >= r[0]).pop();
+    $('rank').textContent = r[1]; $('score').textContent = p + ' / ' + MAX; $('rankTxt').textContent = r[2];
+  };
+
+  /* restore */
+  const paintStamp = i => { const a = document.querySelector('.stop[data-i="' + i + '"]'); if (a) a.classList.add('got'); };
+  S.stamps.forEach(paintStamp);
+  Object.entries(S.quiz).forEach(([k, v]) => answerUI(k, v.pick, false));
+  S.garage.forEach(k => openBadge(k, false));
+  hud();
+
+  /* stamps and the year odometer */
+  let yrShown = 1910;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, i = +el.dataset.i;
+    if (!S.stamps.includes(i)) { S.stamps.push(i); save(); hud(); setTimeout(() => paintStamp(i), 250); }
+    const y = parseInt(STOPS[i].y, 10);
+    if (y) tickYear(y);
+  }), {rootMargin: '-35% 0px -45% 0px'});
+  document.querySelectorAll('.stop').forEach(s => io.observe(s));
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) tickYear(2027); }), {threshold: .3}).observe($('finish'));
+  let ty = 0;
+  function tickYear(target) {
+    cancelAnimationFrame(ty);
+    const from = yrShown, t0 = performance.now(), d = 600;
+    const step = t => { const k = Math.min(1, (t - t0) / d); yrShown = Math.round(from + (target - from) * k); $('yr').textContent = yrShown; if (k < 1) ty = requestAnimationFrame(step); };
+    ty = requestAnimationFrame(step);
+  }
+
+  /* quizzes */
+  function answerUI(key, pick, fresh) {
+    const box = document.querySelector('.q[data-q="' + key + '"]'); if (!box) return;
+    const [ei, qi] = key.split('-').map(Number), q = QUIZ[ei][qi];
+    box.querySelectorAll('button').forEach((b, oi) => { b.disabled = true; if (oi === q.a) b.classList.add('ok'); else if (oi === pick) b.classList.add('no'); });
+    box.querySelector('.fb').textContent = (pick === q.a ? 'Right! ' : 'Not quite. ') + q.f;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.q button'); if (!b) return;
+    const key = b.closest('.q').dataset.q; if (S.quiz[key]) return;
+    const [ei, qi] = key.split('-').map(Number), pick = +b.dataset.o;
+    S.quiz[key] = {pick, ok: pick === QUIZ[ei][qi].a}; save(); answerUI(key, pick, true); hud();
+  });
+
+  /* the garage */
+  function openBadge(k, fresh) {
+    const b = document.querySelector('.garage button[data-g="' + k + '"]'); if (!b) return;
+    b.classList.add('open'); b.innerHTML = esc(GARAGE[k][0]) + '<small>' + esc(GARAGE[k][1]) + '</small>'; b.setAttribute('aria-label', GARAGE[k][0] + ', ' + GARAGE[k][1]);
+    const g = $('gnote'); if (g) g.textContent = S.garage.length + ' of 15 opened' + (S.garage.length === 15 ? ' · garage full: 15 bonus points!' : ' · 15 bonus points when the garage is full');
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.garage button'); if (!b) return;
+    const k = +b.dataset.g; if (S.garage.includes(k)) return;
+    S.garage.push(k); save(); openBadge(k, true); hud();
+  });
+
+  /* car changes with the era, follows the scroll via position:sticky */
+  $('start').addEventListener('click', () => { document.querySelector('.era').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
+  $('again').addEventListener('click', () => {
+    S = {stamps: [], quiz: {}, garage: []}; save();
+    document.querySelectorAll('.stop.got').forEach(x => x.classList.remove('got'));
+    document.querySelectorAll('.q button').forEach(x => { x.disabled = false; x.classList.remove('ok', 'no'); });
+    document.querySelectorAll('.q .fb').forEach(x => { x.textContent = ''; });
+    document.querySelectorAll('.garage button').forEach((x, k) => { x.classList.remove('open'); x.textContent = '?'; x.setAttribute('aria-label', 'Open badge ' + (k + 1)); });
+    const g = $('gnote'); if (g) g.textContent = '0 of 15 opened · 15 bonus points when the garage is full';
+    yrShown = 1910; $('yr').textContent = 1910; hud(); window.scrollTo(0, 0);
+  });
+}
+</script>
+</body>
+</html>

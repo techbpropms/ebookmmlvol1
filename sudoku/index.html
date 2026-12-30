@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behind the WHEEL Sudoku</title>
+<meta name="description" content="The Issue 01 Sudoku challenge for Marikar Group colleagues.">
+<link rel="canonical" href="https://mmlvol1.clpllp.in/sudoku/">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta property="og:title" content="Behind the WHEEL Sudoku">
+<meta property="og:description" content="The Issue 01 Sudoku challenge for Marikar Group colleagues.">
+<meta property="og:url" content="https://mmlvol1.clpllp.in/sudoku/">
+<meta property="og:image" content="https://mmlvol1.clpllp.in/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3efe8,#0f1012);--card:light-dark(#fff,#1a1c1f);--ink:light-dark(#16181b,#f1f1f2);--mute:light-dark(#5b5f66,#a5a9af);--line:light-dark(#d8d2c7,#34373c);--red:#c8102e;--rt:light-dark(#fbe7ea,#3b151b);--peer:light-dark(#f4efe7,#23262a);--same:light-dark(#f6c7cf,#6a2431);--user:light-dark(#b30f2a,#ff8d9d);--hint:light-dark(#1b5aa3,#8fc3ff);--ok:#1d8a4c;--asph:#16181b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--asph);color:#fff;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--red) 0 44px,transparent 44px 70px)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-block:14px 20px}
+.plate{background:#fff;border-radius:10px;padding:7px 10px;flex:none;line-height:0}
+.plate img{height:52px;width:auto}
+.mast b{display:block;font:700 26px/1 Oswald,Impact,sans-serif;letter-spacing:.01em}
+.mast b i{font:italic 400 17px/1 "Source Serif 4",Georgia,serif;margin-right:4px}
+.mast span{display:block;color:#c9cbcf;font-size:13px;margin-top:4px}
+.excl{margin-left:auto;font-size:12px;font-weight:600;color:#fff;background:var(--red);padding:6px 10px;border-radius:999px;white-space:nowrap}
+@media (max-width:560px){.excl{display:none}.plate img{height:44px}.mast b{font-size:22px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <span class="plate"><img src="../img/marikar-group-logo.png" alt="Marikar Group"></span>
+    <div class="mast"><b><i>Behind the</i>WHEEL</b><span>Puzzle Corner · Issue 01 · October–December 2026</span></div>
+    <span class="excl">For Marikar Group colleagues</span>
+  </div>
+</header>
+
+<style>
+#reg .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;padding-block:28px 36px;align-items:start}
+.intro h1{font-size:clamp(34px,5.4vw,50px);font-weight:600}
+.intro h1 em{font-style:normal;color:var(--red)}
+.lede{font:400 18px/1.5 "Source Serif 4",Georgia,serif;color:var(--mute);margin:14px 0 18px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500}
+.facts li b{color:var(--red)}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.steps li span{width:36px;height:36px;border-radius:50%;background:var(--asph);color:#fff;display:grid;place-items:center;font:600 17px Oswald,sans-serif}
+:root[data-theme=dark] .steps li span{background:#2b2e33}
+.steps li p{margin:5px 0 0}
+.form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(22,24,27,.08)}
+.form h2{font-size:24px;margin-bottom:4px}
+.form .sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.fld{display:block;margin-bottom:12px}
+.fld span{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+.fld input{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}
+.fld input:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 3px var(--rt)}
+.fld small{display:block;color:var(--red);font-size:13px;min-height:0}
+.form .btn{width:100%;margin-top:6px;font-size:17px}
+.fine{font-size:13px;color:var(--mute);margin:12px 0 0}
+@media (max-width:760px){#reg .wrap{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:22px}}
+</style>
+<section id="reg">
+  <div class="wrap">
+    <div class="intro">
+      <h1>The Issue 01 <em>Sudoku</em> challenge</h1>
+      <p class="lede">A hard one, set for the first issue of the new Behind the WHEEL. Fill every row, column and 3×3 box with the numbers 1 to 9. The clock starts when you do.</p>
+      <ul class="facts"><li>Level <b>Hard</b></li><li><b>26</b> clues</li><li><b>3</b> hints allowed</li><li>Entries by <b>WhatsApp</b></li></ul>
+      <ol class="steps">
+        <li><span>1</span><p>Tell us who you are. Your details stay on this phone until you send your entry.</p></li>
+        <li><span>2</span><p>Solve the puzzle. Your progress is saved, so you can stop and come back on the same phone.</p></li>
+        <li><span>3</span><p>Send your entry to the editorial team on WhatsApp with one tap. It carries your time and an entry code.</p></li>
+      </ol>
+    </div>
+    <form class="form" id="f" novalidate>
+      <h2>Your details</h2>
+      <p class="sub">All four are needed to take part.</p>
+      <label class="fld"><span>Full name</span><input id="fName" autocomplete="name" maxlength="60" required><small></small></label>
+      <label class="fld"><span>Branch</span><input id="fBranch" list="branches" maxlength="60" placeholder="Start typing, e.g. Kollam" required><small></small></label>
+      <datalist id="branches">
+        <option value="Head office, Thiruvananthapuram"><option value="Honda, Thiruvananthapuram"><option value="Royal Enfield, Thiruvananthapuram">
+        <option value="Nissan, Thiruvananthapuram"><option value="Canon (OAIP), Thiruvananthapuram"><option value="Canon, Kochi">
+        <option value="Royal Enfield, Kollam"><option value="Royal Enfield, Pathanamthitta"><option value="Marikar Service World, Ernakulam">
+        <option value="CSPW, Aluva"><option value="Honda, Nagercoil"><option value="Honda, Kanyakumari"><option value="Honda BigWing, Nagercoil">
+        <option value="Marikar Green Earth">
+      </datalist>
+      <label class="fld"><span>Designation</span><input id="fDesig" autocomplete="organization-title" maxlength="60" required><small></small></label>
+      <label class="fld"><span>Employee code</span><input id="fCode" maxlength="20" autocapitalize="characters" spellcheck="false" required><small></small></label>
+      <button class="btn" type="submit" id="go">Start the puzzle</button>
+      <p class="fine">This challenge is for employees of the Marikar Group. The editorial team checks every employee code before any winner is named.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+#game .wrap{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;padding-block:18px 30px;align-items:start}
+.hud{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.who{flex:1;font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who b{color:var(--ink)}
+.clock{font:600 30px/1 Oswald,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.clock small{display:block;font:500 11px/1 Inter,sans-serif;color:var(--mute);text-align:right;margin-top:3px}
+.road{position:relative;height:34px;border-radius:8px;background:#2a2d31;margin-bottom:12px;overflow:hidden}
+.road::before{content:"";position:absolute;left:8px;right:34px;top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,#f2f2f2 0 14px,transparent 14px 26px);opacity:.6}
+.flag{position:absolute;right:6px;top:5px;width:22px;height:24px;background:conic-gradient(#fff 25%,#16181b 0 50%,#fff 0 75%,#16181b 0) 0 0/8px 8px;border-radius:2px}
+.car{position:absolute;top:5px;left:6px;width:44px;height:24px;transition:left .5s ease}
+.road .pc{position:absolute;right:36px;top:8px;font:600 12px Inter,sans-serif;color:#d9dbde}
+.board{position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));aspect-ratio:1;background:var(--card);border:3px solid var(--ink);border-radius:8px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.cell{position:relative;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card);padding:0;display:grid;place-items:center;font:600 clamp(20px,6.2vw,32px)/1 Oswald,sans-serif;color:var(--user)}
+.cell.c2,.cell.c5{border-right:2.5px solid var(--ink)}
+.cell.c8{border-right:0}
+.cell.r2,.cell.r5{border-bottom:2.5px solid var(--ink)}
+.cell.r8{border-bottom:0}
+.cell.g{color:var(--ink);font-weight:700}
+.cell:focus-visible{outline:none}
+.cell.h{color:var(--hint)}
+.cell.pe{background:var(--peer)}
+.cell.sm{background:var(--same)}
+.cell.on{background:var(--rt);box-shadow:inset 0 0 0 3px var(--red)}
+.cell.bad{color:#fff;background:var(--red)}
+.cell.bad.on{box-shadow:inset 0 0 0 3px #16181b}
+.cell .nt{position:absolute;inset:3px;display:grid;grid-template-columns:repeat(3,1fr);font:500 clamp(8px,2.3vw,12px)/1 Inter,sans-serif;color:var(--mute)}
+.cell .nt i{font-style:normal;display:grid;place-items:center}
+.cell.pop{animation:pop .25s ease}
+@keyframes pop{50%{transform:scale(1.18)}}
+.pause{position:absolute;inset:0;display:grid;place-items:center;background:var(--card);text-align:center;font-weight:600;z-index:2;border:0;width:100%}
+.pause b{display:block;font:600 28px Oswald,sans-serif;margin-bottom:6px}
+.pad{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-top:12px}
+.pad button{min-height:56px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font:600 24px/1 Oswald,sans-serif;display:grid;place-content:center;gap:3px;padding:0}
+.pad button small{font:500 10px/1 Inter,sans-serif;color:var(--mute)}
+.pad button:disabled{opacity:.3}
+.pad.notes button{color:var(--mute);font-weight:500}
+.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.tools button{min-height:52px;border-radius:10px;border:0;background:transparent;display:grid;place-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--mute);padding:4px 0}
+.tools button svg{width:24px;height:24px;margin:0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tools button:hover{color:var(--ink)}
+.tools button[aria-pressed=true]{color:var(--red)}
+.tools button:disabled{opacity:.35}
+.side h2{font-size:28px;margin-bottom:8px}
+.side p{margin:0 0 12px;color:var(--mute)}
+.keys{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:14px;margin:0 0 16px}
+.keys dt{font-weight:600}
+.keys dd{margin:0;color:var(--mute)}
+kbd{display:inline-block;min-width:1.7em;text-align:center;padding:1px 6px;border-radius:5px;border:1px solid var(--line);background:var(--card);font:600 12px/1.6 Inter,sans-serif}
+.msg{min-height:24px;font-weight:600;margin-top:10px;font-size:15px}
+.msg.warn{color:var(--red)}
+.restart{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;font-size:14px}
+@media (max-width:860px){#game .wrap{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:12px}.side{order:2}}
+@media (max-width:420px){.pad{gap:4px}.pad button{min-height:54px;font-size:22px}}
+</style>
+<section id="game" hidden>
+  <div class="wrap">
+    <div>
+      <div class="hud">
+        <div class="who" id="who"></div>
+        <div class="clock" id="clock" aria-live="off">00:00<small>hints 0 of 3</small></div>
+      </div>
+      <div class="road" aria-hidden="true">
+        <svg class="car" id="car" viewBox="0 0 44 24"><path d="M3 17v-4l5-1 5-6h14l7 6 6 1v4z" fill="#c8102e" stroke="#16181b" stroke-width="1.5" stroke-linejoin="round"/><path d="M15 7h6v5h-9zM23 7h3l5 5h-8z" fill="#cfe6f5"/><circle cx="12" cy="18" r="3.6" fill="#16181b"/><circle cx="33" cy="18" r="3.6" fill="#16181b"/><circle cx="12" cy="18" r="1.3" fill="#ccc"/><circle cx="33" cy="18" r="1.3" fill="#ccc"/></svg>
+        <span class="pc" id="pc">0%</span>
+        <span class="flag"></span>
+      </div>
+      <div class="board" id="board" role="grid" aria-label="Sudoku board"></div>
+      <div class="pad" id="pad" aria-label="Numbers"></div>
+      <div class="tools">
+        <button id="tUndo" type="button" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button>
+        <button id="tErase" type="button" aria-label="Erase"><svg viewBox="0 0 24 24"><path d="m7 21-4-4 10-10 7 7-7 7z"/><path d="M14 21H21"/><path d="m9 11 7 7"/></svg>Erase</button>
+        <button id="tNotes" type="button" aria-pressed="false" aria-label="Notes"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Notes off</button>
+        <button id="tHint" type="button" aria-label="Hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Hint (3)</button>
+        <button id="tPause" type="button" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>Pause</button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+    <aside class="side">
+      <h2>How to play</h2>
+      <p>Every row, every column and every 3×3 box must hold the numbers 1 to 9 exactly once. Tap a square, then a number. Turn on Notes to pencil in possibilities; they clear themselves as you fill the grid.</p>
+      <p>A number that clashes with another in its row, column or box turns red. Each hint fills one square correctly, and your entry shows how many you used.</p>
+      <dl class="keys">
+        <dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>Enter a number</dd>
+        <dt><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Move around the grid</dd>
+        <dt><kbd>N</kbd></dt><dd>Notes on or off</dd>
+        <dt><kbd>Delete</kbd></dt><dd>Erase a square</dd>
+        <dt><kbd>Z</kbd></dt><dd>Undo</dd>
+        <dt><kbd>P</kbd></dt><dd>Pause</dd>
+      </dl>
+      <button class="restart" id="restart" type="button">Clear my grid and start again</button>
+    </aside>
+  </div>
+</section>
+
+<style>
+#done .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding-block:28px 36px;align-items:start}
+.won h1{font-size:clamp(34px,5vw,48px);font-weight:600}
+.won .lede{margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stats b{display:block;font:600 34px/1 Oswald,sans-serif}
+.stats span{font-size:13px;color:var(--mute)}
+.code{background:var(--asph);color:#fff;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.code span{font-size:13px;color:#c9cbcf}
+.code b{font:600 26px/1 Oswald,sans-serif;letter-spacing:.06em}
+.send{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.send h2{font-size:24px;margin-bottom:6px}
+.send p{margin:0 0 14px;color:var(--mute)}
+.send .btn{width:100%;margin-bottom:10px;font-size:17px}
+.btn.wa{background:var(--ok)}
+#entry{width:100%;min-height:200px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:12px;font:14px/1.5 Inter,sans-serif;resize:vertical;margin-top:6px}
+.edit{background:none;border:0;padding:0;color:var(--red);font-weight:600;text-decoration:underline;font-size:14px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media (max-width:760px){#done .wrap{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:22px}}
+</style>
+<section id="done" hidden>
+  <div class="wrap">
+    <div class="won">
+      <h1>Chequered flag, <span id="dName"></span>!</h1>
+      <p class="lede">You solved the Issue 01 Sudoku. Send your entry now so the editorial team can add you to the results.</p>
+      <div class="stats"><div><b id="dTime">0:00</b><span>your time</span></div><div><b id="dHints">0</b><span>hints used</span></div></div>
+      <div class="code"><span>Entry code</span><b id="dCode">BTW-0000-0000</b></div>
+    </div>
+    <div class="send">
+      <h2>Send your entry</h2>
+      <p id="waNote">The button opens WhatsApp with your entry written out. Check it, then press send.</p>
+      <a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.4z"/><path d="M9 10.5c.5 1.7 1.8 3 3.5 3.5l1-1 2 .8"/></svg>Send my entry on WhatsApp</a>
+      <button class="btn ghost" id="copy" type="button"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span id="copyL">Copy my entry</span></button>
+      <textarea id="entry" readonly aria-label="Your entry"></textarea>
+      <p style="margin:12px 0 0"><button class="edit" id="editMe" type="button">Correct my details</button></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.ed{border-top:1px solid var(--line)}
+.ed details{padding:18px 0 28px}
+.ed summary{cursor:pointer;font-weight:600;color:var(--mute);min-height:44px;display:flex;align-items:center}
+.ed .box{display:grid;gap:10px;max-width:640px}
+.ed textarea{width:100%;min-height:150px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:12px;font:14px/1.5 Inter,sans-serif}
+.ed .btn{justify-self:start}
+.verdict{font-weight:600;padding:12px 14px;border-radius:10px}
+.verdict.y{background:light-dark(#e3f4ea,#12321f);color:light-dark(#11663a,#8fe0b0)}
+.verdict.n{background:var(--rt);color:var(--user)}
+.foot{font-size:13px;color:var(--mute);padding-bottom:24px}
+</style>
+<section class="ed">
+  <div class="wrap">
+    <details>
+      <summary>For the editorial team: check an entry</summary>
+      <div class="box">
+        <p style="margin:0;color:var(--mute)">Paste an entry exactly as it arrived on WhatsApp. The check confirms that its time and hints match its entry code for this puzzle. It does not confirm the employee code: check that against HR records.</p>
+        <textarea id="vIn" aria-label="Entry to check" placeholder="Paste the WhatsApp entry here"></textarea>
+        <button class="btn" id="vGo" type="button">Check this entry</button>
+        <div id="vOut" role="status"></div>
+      </div>
+    </details>
+    <p class="foot">Behind the WHEEL · The house magazine of the Marikar Group · For internal circulation only</p>
+  </div>
+</section>
+
+<canvas id="confetti" hidden></canvas>
+
+<script>
+{
+  const PUZ = '000605009002003400043000000406000050300501006090000203000000810008100500500407000';
+  const WA = '';               // editorial WhatsApp number, international format without +, e.g. 9198XXXXXXXX
+  const KEY = 'btw-sudoku-issue01';
+  const MAXH = 3;
+  const $ = id => document.getElementById(id);
+  const G = PUZ.split('').map(Number);
+
+  /* solve once, with the most-constrained cell first */
+  const solve = p => {
+    const g = p.slice(), R = [], C = [], B = [];
+    for (let i = 0; i < 9; i++) { R[i] = 0; C[i] = 0; B[i] = 0; }
+    const bx = i => ((i / 27) | 0) * 3 + (((i % 9) / 3) | 0);
+    g.forEach((v, i) => { if (v) { const m = 1 << v; R[(i / 9) | 0] |= m; C[i % 9] |= m; B[bx(i)] |= m; } });
+    const rec = () => {
+      let best = -1, bm = 0, bc = 10;
+      for (let i = 0; i < 81; i++) if (!g[i]) {
+        const m = ~(R[(i / 9) | 0] | C[i % 9] | B[bx(i)]) & 0x3fe;
+        let n = 0; for (let v = 1; v <= 9; v++) if (m & (1 << v)) n++;
+        if (n < bc) { bc = n; best = i; bm = m; if (!n) return false; }
+      }
+      if (best < 0) return true;
+      for (let v = 1; v <= 9; v++) if (bm & (1 << v)) {
+        const m = 1 << v, r = (best / 9) | 0, c = best % 9, b = bx(best);
+        g[best] = v; R[r] |= m; C[c] |= m; B[b] |= m;
+        if (rec()) return true;
+        g[best] = 0; R[r] &= ~m; C[c] &= ~m; B[b] &= ~m;
+      }
+      return false;
+    };
+    rec(); return g;
+  };
+  const SOL = solve(G);
+  const SOLS = SOL.join('');
+
+  const PEERS = Array.from({length: 81}, (_, i) => {
+    const r = (i / 9) | 0, c = i % 9, br = r - r % 3, bc = c - c % 3, s = new Set();
+    for (let k = 0; k < 9; k++) { s.add(r * 9 + k); s.add(k * 9 + c); s.add((br + ((k / 3) | 0)) * 9 + bc + k % 3); }
+    s.delete(i); return [...s];
+  });
+
+  /* storage */
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  };
+  const fresh = () => ({me: null, v: G.slice(), n: Array(81).fill(0), h: [], secs: 0, hints: 0, solved: false, at: null});
+  let S = store.get();
+  if (!S || !Array.isArray(S.v) || S.v.length !== 81 || S.v.some((x, i) => G[i] && x !== G[i])) S = Object.assign(fresh(), S && S.me ? {me: S.me} : {});
+  const save = () => store.set(S);
+
+  /* hashing for the entry code */
+  const cyrb = (str, seed = 0) => {
+    let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (let i = 0; i < str.length; i++) { const ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  };
+  const normCode = s => String(s || '').toUpperCase().replace(/\s+/g, '');
+  const normName = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const entryCode = (name, code, secs, hints) => {
+    const s = cyrb([SOLS, normCode(code), normName(name), secs, hints, 'BTW-01'].join('|')).toString(36).toUpperCase().padStart(11, '0').slice(-8);
+    return 'BTW-' + s.slice(0, 4) + '-' + s.slice(4);
+  };
+  const mmss = s => { const m = Math.floor(s / 60), r = s % 60; return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; };
+  const words = s => Math.floor(s / 60) + ' min ' + (s % 60) + ' s';
+
+  /* views */
+  const show = v => { ['reg', 'game', 'done'].forEach(id => { $(id).hidden = id !== v; }); window.scrollTo(0, 0); };
+
+  /* registration */
+  const F = {name: $('fName'), branch: $('fBranch'), desig: $('fDesig'), code: $('fCode')};
+  const fillForm = () => { if (!S.me) return; Object.keys(F).forEach(k => { F[k].value = S.me[k] || ''; }); };
+  F.code.addEventListener('input', () => { const p = F.code.selectionStart; F.code.value = F.code.value.toUpperCase(); try { F.code.setSelectionRange(p, p); } catch (e) {} });
+  $('f').addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    Object.values(F).forEach(inp => { const bad = !inp.value.trim(); inp.nextElementSibling.textContent = bad ? 'Please fill this in.' : ''; inp.setAttribute('aria-invalid', bad); if (bad && ok) { inp.focus(); ok = false; } });
+    if (!ok) return;
+    S.me = {name: F.name.value.trim().replace(/\s+/g, ' '), branch: F.branch.value.trim(), desig: F.desig.value.trim(), code: normCode(F.code.value)};
+    save();
+    if (S.solved) { finish(false); return; }
+    startGame();
+  });
+
+  /* board */
+  const board = $('board'), cells = [];
+  for (let i = 0; i < 81; i++) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'cell r' + ((i / 9) | 0) + ' c' + (i % 9) + (G[i] ? ' g' : '');
+    b.setAttribute('role', 'gridcell'); b.dataset.i = i; b.tabIndex = i ? -1 : 0;
+    board.append(b); cells.push(b);
+  }
+  const pauseEl = document.createElement('button');
+  pauseEl.type = 'button'; pauseEl.className = 'pause'; pauseEl.hidden = true;
+  pauseEl.innerHTML = '<span><b>Paused</b>Tap to carry on</span>';
+  board.append(pauseEl);
+
+  const pad = $('pad');
+  for (let d = 1; d <= 9; d++) pad.insertAdjacentHTML('beforeend', '<button type="button" data-d="' + d + '" aria-label="' + d + '">' + d + '<small></small></button>');
+
+  let sel = -1, notes = false, paused = false, undo = [], tick = 0;
+
+  const drawCell = i => {
+    const b = cells[i], v = S.v[i];
+    if (v) b.textContent = v;
+    else if (S.n[i]) { let h = '<span class="nt">'; for (let d = 1; d <= 9; d++) h += '<i>' + (S.n[i] & (1 << d) ? d : '') + '</i>'; b.innerHTML = h + '</span>'; }
+    else b.textContent = '';
+    b.classList.toggle('h', S.h.includes(i));
+    const r = ((i / 9) | 0) + 1, c = i % 9 + 1;
+    b.setAttribute('aria-label', 'Row ' + r + ', column ' + c + ', ' + (v ? v + (G[i] ? ', clue' : '') : 'empty'));
+  };
+  const paint = () => {
+    const sv = sel >= 0 ? S.v[sel] : 0, peers = sel >= 0 ? new Set(PEERS[sel]) : new Set();
+    for (let i = 0; i < 81; i++) {
+      const v = S.v[i], bad = v && PEERS[i].some(p => S.v[p] === v);
+      const c = cells[i].classList;
+      c.toggle('on', i === sel); c.toggle('pe', peers.has(i)); c.toggle('sm', !!sv && v === sv && i !== sel); c.toggle('bad', !!bad && !G[i]);
+    }
+    const cnt = Array(10).fill(0); S.v.forEach(v => cnt[v]++);
+    pad.querySelectorAll('button').forEach(b => { const d = +b.dataset.d, left = 9 - cnt[d]; b.lastChild.textContent = left > 0 ? left + ' left' : 'done'; b.disabled = left <= 0 && !notes; });
+    const filled = S.v.filter(Boolean).length, given = G.filter(Boolean).length, pct = Math.round((filled - given) / (81 - given) * 100);
+    $('pc').textContent = pct + '%';
+    $('car').style.left = 'calc((100% - 130px) * ' + (pct / 100) + ' + 6px)';
+    $('tUndo').disabled = !undo.length;
+    const hl = MAXH - S.hints; $('tHint').lastChild.textContent = 'Hint (' + hl + ')'; $('tHint').disabled = hl <= 0;
+    clockDraw();
+  };
+  const clockDraw = () => { $('clock').firstChild.textContent = mmss(S.secs); $('clock').lastChild.textContent = 'hints ' + S.hints + ' of ' + MAXH; };
+  const select = i => {
+    if (i < 0 || i > 80) return;
+    if (sel >= 0) cells[sel].tabIndex = -1;
+    sel = i; cells[i].tabIndex = 0; paint();
+  };
+  const say = (t, warn) => { const m = $('msg'); m.textContent = t; m.classList.toggle('warn', !!warn); };
+
+  const put = (i, d) => {
+    if (i < 0 || G[i] || S.solved || paused) return;
+    if (notes && !S.v[i]) {
+      if (!d) return;
+      undo.push({i, v: 0, n: S.n[i], p: []});
+      S.n[i] ^= 1 << d; drawCell(i);
+    } else {
+      const nv = d === S.v[i] ? 0 : d;
+      if (nv === S.v[i]) return;
+      const rec = {i, v: S.v[i], n: S.n[i], p: [], h: S.h.includes(i)};
+      S.v[i] = nv; S.n[i] = 0; S.h = S.h.filter(x => x !== i);
+      if (nv) PEERS[i].forEach(p => { if (S.n[p] & (1 << nv)) { rec.p.push([p, S.n[p]]); S.n[p] &= ~(1 << nv); drawCell(p); } });
+      undo.push(rec); drawCell(i);
+      if (nv) { cells[i].classList.remove('pop'); void cells[i].offsetWidth; cells[i].classList.add('pop'); }
+    }
+    say(''); paint(); save(); check();
+  };
+  const back = () => {
+    const u = undo.pop(); if (!u || S.solved) return;
+    S.v[u.i] = u.v; S.n[u.i] = u.n; if (u.h && !S.h.includes(u.i)) S.h.push(u.i);
+    u.p.forEach(([p, n]) => { S.n[p] = n; drawCell(p); });
+    drawCell(u.i); select(u.i); save();
+  };
+  const hint = () => {
+    if (S.hints >= MAXH || S.solved || paused) return;
+    let i = sel >= 0 && !G[sel] && S.v[sel] !== SOL[sel] ? sel : -1;
+    if (i < 0) i = S.v.findIndex((v, k) => v && v !== SOL[k]);
+    if (i < 0) i = S.v.findIndex(v => !v);
+    if (i < 0) return;
+    S.hints++; S.h.push(i);
+    const d = SOL[i]; S.v[i] = d; S.n[i] = 0;
+    PEERS[i].forEach(p => { if (S.n[p] & (1 << d)) { S.n[p] &= ~(1 << d); drawCell(p); } });
+    undo = [];
+    drawCell(i); select(i); save();
+    say('Hint used: that square is ' + d + '. ' + (MAXH - S.hints) + ' left.');
+    check();
+  };
+  const check = () => {
+    if (S.v.some(v => !v)) return;
+    if (S.v.every((v, i) => v === SOL[i])) { finish(true); return; }
+    say('Every square is full, but some numbers clash. Look for the red squares.', true);
+  };
+
+  board.addEventListener('click', e => { const b = e.target.closest('.cell'); if (b) { select(+b.dataset.i); b.focus(); } });
+  pauseEl.addEventListener('click', () => setPause(false));
+  pad.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { if (sel < 0) { say('Tap a square first.'); return; } put(sel, +b.dataset.d); } });
+  $('tUndo').addEventListener('click', back);
+  $('tErase').addEventListener('click', () => { if (sel >= 0 && !G[sel]) { if (S.v[sel]) put(sel, S.v[sel]); else if (S.n[sel]) { undo.push({i: sel, v: 0, n: S.n[sel], p: []}); S.n[sel] = 0; drawCell(sel); paint(); save(); } } });
+  const setNotes = on => { notes = on; $('tNotes').setAttribute('aria-pressed', on); $('tNotes').lastChild.textContent = on ? 'Notes on' : 'Notes off'; pad.classList.toggle('notes', on); paint(); };
+  $('tNotes').addEventListener('click', () => setNotes(!notes));
+  $('tHint').addEventListener('click', hint);
+  const setPause = on => { paused = on; pauseEl.hidden = !on; $('tPause').lastChild.textContent = on ? 'Resume' : 'Pause'; };
+  $('tPause').addEventListener('click', () => setPause(!paused));
+  $('restart').addEventListener('click', () => {
+    const r = $('restart');
+    if (r.dataset.armed) { const me = S.me; S = fresh(); S.me = me; undo = []; for (let i = 0; i < 81; i++) drawCell(i); save(); paint(); say('Fresh grid. The clock starts again from zero.'); r.textContent = 'Clear my grid and start again'; delete r.dataset.armed; return; }
+    r.dataset.armed = 1; r.textContent = 'Tap again to clear your grid and reset the clock';
+    setTimeout(() => { if (r.dataset.armed) { delete r.dataset.armed; r.textContent = 'Clear my grid and start again'; } }, 5000);
+  });
+
+  document.addEventListener('keydown', e => {
+    if ($('game').hidden || e.ctrlKey && e.key !== 'z' || e.metaKey || e.altKey) return;
+    const t = e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA') return;
+    const k = e.key;
+    if (/^[1-9]$/.test(k)) { if (sel >= 0) put(sel, +k); e.preventDefault(); }
+    else if (k === 'Backspace' || k === 'Delete' || k === '0') { $('tErase').click(); e.preventDefault(); }
+    else if (k.startsWith('Arrow')) {
+      const i = sel < 0 ? 0 : sel, r = (i / 9) | 0, c = i % 9;
+      const n = k === 'ArrowUp' ? ((r + 8) % 9) * 9 + c : k === 'ArrowDown' ? ((r + 1) % 9) * 9 + c : k === 'ArrowLeft' ? r * 9 + (c + 8) % 9 : r * 9 + (c + 1) % 9;
+      select(n); cells[n].focus(); e.preventDefault();
+    }
+    else if (k === 'n' || k === 'N') setNotes(!notes);
+    else if (k === 'z' || k === 'Z') { back(); e.preventDefault(); }
+    else if (k === 'p' || k === 'P') setPause(!paused);
+  });
+
+  /* clock */
+  const running = () => !$('game').hidden && !paused && !S.solved && !document.hidden;
+  setInterval(() => { if (!running()) return; S.secs++; clockDraw(); if (S.secs % 5 === 0) save(); }, 1000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+
+  const startGame = () => {
+    $('who').innerHTML = 'Playing as <b></b>';
+    $('who').querySelector('b').textContent = S.me.name + ' · ' + S.me.code;
+    for (let i = 0; i < 81; i++) drawCell(i);
+    show('game'); setPause(false); paint();
+    if (S.secs > 0) say('Welcome back. Your grid and your time are as you left them.');
+  };
+
+  /* finish and send */
+  const entryText = () => {
+    const m = S.me, d = new Date(S.at || Date.now());
+    const when = d.toLocaleString('en-IN', {day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'});
+    return ['Behind the WHEEL · Sudoku entry, Issue 01',
+      'Name: ' + m.name, 'Employee code: ' + m.code, 'Designation: ' + m.desig, 'Branch: ' + m.branch,
+      'Time: ' + words(S.secs), 'Hints used: ' + S.hints, 'Finished: ' + when,
+      'Entry code: ' + entryCode(m.name, m.code, S.secs, S.hints)].join('\n');
+  };
+  const finish = celebrate => {
+    if (!S.solved) { S.solved = true; S.at = Date.now(); save(); }
+    const m = S.me;
+    $('dName').textContent = m.name.split(' ')[0];
+    $('dTime').textContent = mmss(S.secs); $('dHints').textContent = S.hints;
+    $('dCode').textContent = entryCode(m.name, m.code, S.secs, S.hints);
+    const txt = entryText(); $('entry').value = txt;
+    $('wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(txt);
+    $('waNote').textContent = WA ? 'The button opens WhatsApp with your entry addressed to the Behind the WHEEL editorial team. Check it, then press send.' : 'The button opens WhatsApp with your entry written out. Choose the Behind the WHEEL editorial team’s number, check the message, then press send.';
+    show('done');
+    if (celebrate) confetti();
+  };
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('entry').value); $('copyL').textContent = 'Copied. Paste it into WhatsApp'; }
+    catch (e) { $('entry').focus(); $('entry').select(); $('copyL').textContent = 'Select the text below and copy it'; }
+  });
+  $('editMe').addEventListener('click', () => { fillForm(); $('go').textContent = 'Save my details'; show('reg'); F.name.focus(); });
+
+  const confetti = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cv = $('confetti'), cx = cv.getContext('2d'); cv.hidden = false;
+    const W = cv.width = innerWidth, H = cv.height = innerHeight, cols = ['#c8102e', '#16181b', '#e6b33a', '#ffffff', '#1d8a4c'];
+    const P = Array.from({length: 140}, () => ({x: Math.random() * W, y: -20 - Math.random() * H * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 4, s: 5 + Math.random() * 7, a: Math.random() * 6, c: cols[(Math.random() * cols.length) | 0]}));
+    const t0 = performance.now();
+    const step = t => {
+      cx.clearRect(0, 0, W, H);
+      P.forEach(p => { p.x += p.vx; p.y += p.vy; p.a += .12; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); });
+      if (t - t0 < 3200) requestAnimationFrame(step); else { cx.clearRect(0, 0, W, H); cv.hidden = true; }
+    };
+    requestAnimationFrame(step);
+  };
+
+  /* editors' check */
+  $('vGo').addEventListener('click', () => {
+    const t = $('vIn').value, out = $('vOut');
+    const g = re => { const m = t.match(re); return m ? m[1].trim() : null; };
+    const name = g(/Name:\s*(.+)/i), code = g(/Employee code:\s*(.+)/i), mins = t.match(/Time:\s*(\d+)\s*min\s*(\d+)\s*s/i), hints = g(/Hints used:\s*(\d+)/i), ec = g(/Entry code:\s*(BTW-[A-Z0-9]{4}-[A-Z0-9]{4})/i);
+    out.className = 'verdict';
+    if (!name || !code || !mins || hints === null || !ec) { out.classList.add('n'); out.textContent = 'This does not look like a complete entry. It needs the name, employee code, time, hints used and entry code lines.'; return; }
+    const secs = +mins[1] * 60 + +mins[2];
+    const good = entryCode(name, code, secs, +hints) === ec.toUpperCase();
+    out.classList.add(good ? 'y' : 'n');
+    out.textContent = good ? 'Valid: ' + name + ' (' + normCode(code) + ') solved it in ' + mmss(secs) + ' with ' + hints + ' hint' + (+hints === 1 ? '' : 's') + '.' : 'Does not match: the name, employee code, time or hints were changed after the puzzle was solved, or the entry is not from this puzzle.';
+  });
+
+  /* start */
+  fillForm();
+  if (S.me && S.solved) finish(false);
+  else if (S.me && (S.secs > 0 || S.v.some((v, i) => v && !G[i]))) startGame();
+  else show('reg');
+}
+</script>
+</body>
+</html>
