@@ -33,6 +33,14 @@ Owner: tech@bpropms.com (GitHub `techbpropms`). Custom domain via `CNAME`; DNS i
 - After 9:30 IST on 2 Jan the holding page checks the live main address before redirecting, so a saved holding page
   cannot bounce between `./` and the `book.html` stub.
 
+## Safari and iPhone (keep these)
+- `html{-webkit-text-size-adjust:100%}` on every page: iPhones must not enlarge small text.
+- Justified text must not use Safari's `text-wrap: pretty`: it re-balances whole paragraphs, opening wide word gaps
+  and pushing text off the page. A first script adds class `wk` on Apple's engine and `html.wk .pg p, …` forces
+  plain wrapping. Keep both if you restyle the text; Chrome keeps its own `pretty`.
+- Links inside pages: `.pg a *, .pg button *{pointer-events:none}` lets taps reach the link, so the page-turn code
+  does not swallow them (contents page, QR codes).
+
 ## Downloads
 - `downloads/` holds the high-resolution PDF and the print files for Issue 01 (linked from the editorial
   team's email). Replace these files when the magazine changes; keep the same file names.
