@@ -78,13 +78,13 @@ p{font-size:15.5px;line-height:1.6;margin-top:12px}
   <div class="foot">mmlvol1.clpllp.in</div>
 </div>
 <script>
-// countdown to 2 January 2027, 00:00 India time; it hides itself on the day
+// countdown to the launch, 2 January 2027 at 10:00 India time; from then this page opens the ebook itself
 (function(){
-  var launch = Date.UTC(2026, 11, 31, 18, 30); // 2 Jan 2027 00:00 IST
+  var launch = Date.UTC(2027, 0, 2, 4, 30); // 2 Jan 2027 10:00 IST
   var box = document.getElementById('count');
   function tick(){
     var ms = launch - Date.now();
-    if (ms <= 0){ box.hidden = true; return; }
+    if (ms <= 0){ box.hidden = true; location.replace('book.html' + location.hash); return; }
     var m = Math.floor(ms / 60000);
     document.getElementById('cd').textContent = Math.floor(m / 1440);
     document.getElementById('ch').textContent = Math.floor(m % 1440 / 60);

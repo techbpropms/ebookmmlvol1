@@ -196,20 +196,30 @@ o=vec4(c,1.);}`;
       rv.querySelector('.fxx').addEventListener('click', () => { if (!vis().includes(A[ai] - 1)) B.go(A[ai]); }); }
     const n = Math.max(2, (vis()[0] || 0) + 1); ai = 0; A.forEach((p, i) => { if (p <= n) ai = i; }); paint(); shew(rv); rv.querySelector('.rvs').focus({preventScroll: true}); };
 
-  /* ---- background music: loads and plays only when the reader asks ---- */
+  /* ---- background music: starts on every opening (the editor's choice). Browsers allow sound only after the
+     reader's first tap, click or key, so where they block it the music begins with that first touch.
+     The reader can stop it or set the volume at any time; the volume is remembered, the music starts each visit ---- */
   const LOOP = 64, NOTE = '<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>';
-  let mSt = 0, mc = null, mg = null, ms = null, mOn = false, mBusy = false, pill = null;
+  let mSt = 0, mc = null, mg = null, ms = null, mOn = false, mBusy = false, pill = null, gArm = false;
+  const live2 = () => !!(mc && mc.state === 'running');
   let mv = Math.max(0, Math.min(100, +st.get('mvol', 70) || 0)), pan = null;
   const lev = () => .84 * (mv / 100) * (mv / 100);
   const mUI = () => { const b = $('#bMus'); if (b) { b.setAttribute('aria-pressed', mOn); b.title = 'Music and volume (N to play or stop)'; b.setAttribute('aria-label', 'Music and volume'); }
-    if (pan) { pan.querySelector('.mpb').innerHTML = svg(mOn ? '<path d="M7 5h4v14H7zM14 5h4v14h-4z"/>' : '<path d="M7 5l12 7-12 7z"/>') + '<span>' + (mOn ? 'Stop' : 'Play') + '</span>'; pan.querySelector('input').value = mv; pan.querySelector('input').style.setProperty('--p', mv + '%'); pan.querySelector('output').textContent = mv + '%'; } if (pill) pill.lastChild.textContent = mOn ? 'Stop music' : 'Play music'; };
+    if (pan) { pan.querySelector('.mpb').innerHTML = svg(mOn ? '<path d="M7 5h4v14H7zM14 5h4v14h-4z"/>' : '<path d="M7 5l12 7-12 7z"/>') + '<span>' + (mOn ? 'Stop' : 'Play') + '</span>'; pan.querySelector('input').value = mv; pan.querySelector('input').style.setProperty('--p', mv + '%'); pan.querySelector('output').textContent = mv + '%'; } if (pill) pill.lastChild.textContent = !mOn ? 'Play music' : live2() ? 'Stop music' : 'Tap for music'; };
   const vol = (v, t) => { if (!mg) return; const n = mc.currentTime; mg.gain.cancelScheduledValues(n); mg.gain.setTargetAtTime(v, n, t); };
-  const music = async () => { if (mBusy) return; mOn = !mOn; mUI();
+  /* first tap, click or key anywhere lets the waiting music start */
+  const arm = () => { const T = ['pointerdown', 'keydown', 'touchend'];
+    const go = () => { T.forEach(t => D.removeEventListener(t, go, true)); if (!mOn || !mc) return; gArm = true; setTimeout(() => { gArm = false; }, 900);
+      mc.resume().then(() => { mSt = mc.currentTime; if (mOn) vol(lev(), 1.6); mUI(); }); };
+    T.forEach(t => D.addEventListener(t, go, true)); };
+  const music = async auto => { if (mBusy) return;
+    if (auto !== true && (gArm || (mOn && mc && !live2()))) { gArm = false; if (mc) mc.resume(); return; }  /* that touch was the one that started it */
+    mOn = !mOn; mUI();
     if (!mOn) { vol(0, .35); const c = mc; setTimeout(() => { if (!mOn && c) c.suspend(); }, 1200); return; }
     try { mBusy = true; if (!mc) { mc = new (window.AudioContext || window.webkitAudioContext)(); mg = mc.createGain(); mg.gain.value = 0; mg.connect(mc.destination); } mc.resume();
       if (!ms) { const r = await fetch('audio/mist.mp3'); if (!r.ok) throw 0; const d = await r.arrayBuffer(), b = await new Promise((y, n) => mc.decodeAudioData(d, y, n));
         ms = mc.createBufferSource(); ms.buffer = b; ms.loop = true; ms.loopStart = .25; ms.loopEnd = .25 + LOOP; ms.connect(mg); ms.start(0, .5); }
-      mBusy = false; mSt = mc.currentTime; if (mOn) vol(lev(), 1.6); } catch (e) { mBusy = false; mOn = false; mUI(); } };
+      mBusy = false; mSt = mc.currentTime; if (mOn) vol(lev(), 1.6); mc.onstatechange = mUI; if (!live2()) arm(); mUI(); } catch (e) { mBusy = false; mOn = false; mUI(); } };
   /* softer while a page is read aloud, silent in a hidden tab */
   setInterval(() => { if (mOn && !mBusy && mg && !D.hidden && mc.currentTime > mSt + 6) vol(window.speechSynthesis && speechSynthesis.speaking ? lev() * .12 : lev(), .4); }, 700);
   D.addEventListener('visibilitychange', () => { if (mc && mOn) D.hidden ? mc.suspend() : mc.resume(); });
@@ -235,6 +245,7 @@ o=vec4(c,1.);}`;
     { const sg = $('.stage'); let sz = ''; new ResizeObserver(() => { const z = sg.clientWidth + 'x' + sg.clientHeight; if (z === sz) return; sz = z; requestAnimationFrame(() => { B.fit(); window.dispatchEvent(new Event('resize')); }); }).observe(sg); }
     $('#bSnd').insertAdjacentHTML('beforebegin', '<button id="bMus" class="ib" type="button" aria-pressed="false">' + svg(NOTE) + '</button>'); $('#bMus').addEventListener('click', () => { const o = !pan || pan.hidden; if (o && !mOn) music(); panel(o); });
     pill = D.createElement('button'); pill.type = 'button'; pill.className = 'mup'; pill.innerHTML = svg(NOTE) + '<span></span>'; cv.append(pill); pill.addEventListener('click', e => { e.stopPropagation(); music(); panel(mOn); }); mUI();
+    music(true);  /* every opening starts with the music */
     const ui = () => { $('#bMot').setAttribute('aria-pressed', live()); $('#bMot').disabled = mm.matches; R.classList.toggle('still', !live()); };
     const mot = () => { if (mm.matches) return; motion = !motion; st.set('motion', motion); ui(); if (!motion) { nums.forEach(rest); sks.forEach(wipe); } lastV = ''; arrive(); };
     $('#bTxt').addEventListener('click', text); $('#bMot').addEventListener('click', mot); mm.addEventListener('change', () => { ui(); lastV = ''; arrive(); });
