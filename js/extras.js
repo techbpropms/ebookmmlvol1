@@ -209,9 +209,18 @@ o=vec4(c,1.);}`;
     if (pan) { pan.querySelector('.mpb').innerHTML = svg(mOn ? '<path d="M7 5h4v14H7zM14 5h4v14h-4z"/>' : '<path d="M7 5l12 7-12 7z"/>') + '<span>' + (mOn ? 'Stop' : 'Play') + '</span>'; pan.querySelector('input').value = mv; pan.querySelector('input').style.setProperty('--p', mv + '%'); pan.querySelector('output').textContent = mv + '%'; } if (pill) pill.lastChild.textContent = !mOn ? 'Play music' : live2() ? 'Stop music' : 'Tap for music'; };
   const vol = (v, t) => { if (!mg) return; const n = mc.currentTime; mg.gain.cancelScheduledValues(n); mg.gain.setTargetAtTime(v, n, t); };
   /* first tap, click or key anywhere lets the waiting music start */
-  const arm = () => { if (armed) return; armed = true; const T = ['pointerdown', 'keydown', 'touchend'];
-    const go = () => { T.forEach(t => D.removeEventListener(t, go, true)); armed = false; if (!mOn || !mc) return; gArm = true; setTimeout(() => { gArm = false; }, 900);
-      mc.resume().then(() => { mSt = mc.currentTime; if (mOn) vol(lev(), 1.6); mUI(); }); };
+  /* phones accept sound only on the finger lifting (touchend, click), not on touching down: listen for those,
+     keep listening until the music really plays, and never let the pop-up trap the reader */
+  let tries = 0;
+  const unlock = () => { try { const s = mc.createBufferSource(); s.buffer = mc.createBuffer(1, 1, 22050); s.connect(mc.destination); s.start(0); } catch (e) {} };
+  const arm = () => { if (armed) return; armed = true; const T = ['touchend', 'click', 'pointerup', 'keydown'];
+    const stop = () => { T.forEach(t => D.removeEventListener(t, go, true)); armed = false; };
+    const done = () => { stop(); tries = 0; mSt = mc.currentTime; if (mOn) vol(lev(), 1.6); mUI(); };
+    const go = e => { if (!mOn || !mc) { stop(); if (gate) gate.hidden = true; return; } if (live2()) { done(); return; }
+      if (e.type === 'keydown' && /^(Tab|Shift|Control|Alt|Meta)$/.test(e.key)) return;
+      gArm = true; setTimeout(() => { gArm = false; }, 900); unlock();
+      let r; try { r = mc.resume(); } catch (x) {}
+      Promise.resolve(r).catch(() => {}).then(() => setTimeout(() => { if (live2()) done(); else if (++tries >= 2 && gate) { gate.hidden = true; mUI(); } }, 250)); };
     T.forEach(t => D.addEventListener(t, go, true)); };
   /* the browser is holding the sound back: ask for the one tap it needs. Any tap or key starts the music and closes this */
   const gateShow = () => { if (pdf) return; if (gate) { gate.hidden = false; return; }
@@ -222,7 +231,7 @@ o=vec4(c,1.);}`;
     if (auto !== true && (gArm || (mOn && mc && !live2()))) { gArm = false; if (mc) mc.resume(); return; }  /* that touch was the one that started it */
     mOn = !mOn; mUI();
     if (!mOn) { vol(0, .35); const c = mc; setTimeout(() => { if (!mOn && c) c.suspend(); }, 1200); return; }
-    try { mBusy = true; if (!mc) { mc = new (window.AudioContext || window.webkitAudioContext)(); mg = mc.createGain(); mg.gain.value = 0; mg.connect(mc.destination); } mc.resume();
+    try { mBusy = true; if (!mc) { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} mc = new (window.AudioContext || window.webkitAudioContext)(); mg = mc.createGain(); mg.gain.value = 0; mg.connect(mc.destination); } mc.resume();
       setTimeout(() => { if (mOn && mc && !live2()) { arm(); gateShow(); } }, 700);
       if (!ms) { const r = await fetch('audio/mist.mp3'); if (!r.ok) throw 0; const d = await r.arrayBuffer(), b = await new Promise((y, n) => mc.decodeAudioData(d, y, n));
         ms = mc.createBufferSource(); ms.buffer = b; ms.loop = true; ms.loopStart = .25; ms.loopEnd = .25 + LOOP; ms.connect(mg); ms.start(0, .5); }
