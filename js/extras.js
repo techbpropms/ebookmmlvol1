@@ -59,9 +59,13 @@ o=vec4(c,1.);}`;
       photo.after(c); gl = c;
     } catch (e) { gl = false; draw = null; }
   };
-  const leaf = (l, c) => '<svg style="left:' + l + '%" viewBox="0 0 24 24"><path fill="' + c + '" d="M3 21C3 10 9 4 21 3c0 11-5 17-14 16.500z"/><path d="M3 21 15 9" stroke="#0004" stroke-width="1.200" fill="none"/></svg>';
+  /* a shower of leaves: three depths, each leaf with its own path */
   const lvs = D.createElement('div'); lvs.className = 'lvs'; lvs.setAttribute('aria-hidden', 'true');
-  lvs.innerHTML = leaf(10, '#b5a33c') + leaf(30, '#8fa042') + leaf(56, '#c2a844') + leaf(74, '#7f9a3e');
+  { const C = ['#c9a93c', '#b5a33c', '#8fa042', '#d08a2e', '#7f9a3e', '#c4662b', '#dcc35a'], P = ['M3 21C3 10 9 4 21 3c0 11-5 17-14 16.500z', 'M4 20C2 12 8 5 20 4c1 8-4 15-12 15z', 'M4 21C5 13 10 7 21 3c-1 10-7 16-15 16z'];
+    let q = 7; const rnd = () => (q = (q * 16807) % 2147483647) / 2147483647, bt = (a, b) => a + rnd() * (b - a), n = 46; let o = '';
+    for (let k = 0; k < n; k++) { const z = k % 9 === 0 ? 2 : k % 3 === 0 ? 0 : 1, sz = [bt(.75, 1), bt(1.2, 1.8), bt(2.3, 2.9)][z], d = [bt(17, 23), bt(11, 16), bt(8, 10)][z];
+      o += '<i class="z' + z + '" style="left:' + ((k * 37 + bt(0, 9)) % 104 - 4).toFixed(1) + '%;--s:' + sz.toFixed(2) + 'em;--d:' + d.toFixed(1) + 's;--w:-' + bt(0, d).toFixed(1) + 's;--x:' + bt(3, 9).toFixed(1) + 'em;--v:' + bt(2.4, 4.2).toFixed(1) + 's;--r:' + Math.round(bt(1, 3)) * (rnd() < .5 ? -360 : 360) + 'deg"><b><svg viewBox="0 0 24 24"><path fill="' + C[k % C.length] + '" d="' + P[k % 3] + '"/><path d="M3 21 15 9" stroke="#0005" stroke-width="1.200" fill="none"/></svg></b></i>'; }
+    lvs.innerHTML = o; }
   const loop = now => { raf = requestAnimationFrame(loop); if (now - tl < 32 || !draw) return; tl = now; draw((now - t0) / 1000 + 20); };
   const cover = on => {
     on = on && live() && !D.hidden && !open;
@@ -192,6 +196,21 @@ o=vec4(c,1.);}`;
       rv.querySelector('.fxx').addEventListener('click', () => { if (!vis().includes(A[ai] - 1)) B.go(A[ai]); }); }
     const n = Math.max(2, (vis()[0] || 0) + 1); ai = 0; A.forEach((p, i) => { if (p <= n) ai = i; }); paint(); shew(rv); rv.querySelector('.rvs').focus({preventScroll: true}); };
 
+  /* ---- background music: loads and plays only when the reader asks ---- */
+  const LOOP = 160 / 3, NOTE = '<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>';
+  let mc = null, mg = null, ms = null, mOn = false, mBusy = false, pill = null;
+  const mUI = () => { const b = $('#bMus'); if (b) { b.setAttribute('aria-pressed', mOn); b.title = (mOn ? 'Stop the music' : 'Play music') + ' (N)'; b.setAttribute('aria-label', mOn ? 'Stop the music' : 'Play music'); } if (pill) pill.lastChild.textContent = mOn ? 'Stop music' : 'Play music'; };
+  const vol = (v, t) => { if (!mg) return; const n = mc.currentTime; mg.gain.cancelScheduledValues(n); mg.gain.setTargetAtTime(v, n, t); };
+  const music = async () => { if (mBusy) return; mOn = !mOn; mUI();
+    if (!mOn) { vol(0, .25); const c = mc; setTimeout(() => { if (!mOn && c) c.suspend(); }, 1200); return; }
+    try { mBusy = true; if (!mc) { mc = new (window.AudioContext || window.webkitAudioContext)(); mg = mc.createGain(); mg.gain.value = 0; mg.connect(mc.destination); } mc.resume();
+      if (!ms) { const r = await fetch('audio/theme.mp3'); if (!r.ok) throw 0; const d = await r.arrayBuffer(), b = await new Promise((y, n) => mc.decodeAudioData(d, y, n));
+        ms = mc.createBufferSource(); ms.buffer = b; ms.loop = true; ms.loopStart = .25; ms.loopEnd = .25 + LOOP; ms.connect(mg); ms.start(0, .5); }
+      mBusy = false; if (mOn) vol(.42, .9); } catch (e) { mBusy = false; mOn = false; mUI(); } };
+  /* softer while a page is read aloud, silent in a hidden tab */
+  setInterval(() => { if (mOn && !mBusy && mg && !D.hidden) vol(window.speechSynthesis && speechSynthesis.speaking ? .05 : .42, .4); }, 700);
+  D.addEventListener('visibilitychange', () => { if (mc && mOn) D.hidden ? mc.suspend() : mc.resume(); });
+
   /* ---- buttons ---- */
   const bar = $('.rdr .tl');
   if (bar && B.pf) {
@@ -199,11 +218,13 @@ o=vec4(c,1.);}`;
     $('#fs').insertAdjacentHTML('beforebegin', '<button id="bMot" class="ib" type="button" title="Movement on or off (V)" aria-label="Movement">' + svg('<path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/><path d="M19 16v4M17 18h4"/>') + '</button>');
     /* keep the page inside the space left between the toolbars, however they wrap */
     { const sg = $('.stage'); let sz = ''; new ResizeObserver(() => { const z = sg.clientWidth + 'x' + sg.clientHeight; if (z === sz) return; sz = z; requestAnimationFrame(() => { B.fit(); window.dispatchEvent(new Event('resize')); }); }).observe(sg); }
+    $('#bSnd').insertAdjacentHTML('beforebegin', '<button id="bMus" class="ib" type="button" aria-pressed="false">' + svg(NOTE) + '</button>'); $('#bMus').addEventListener('click', music);
+    pill = D.createElement('button'); pill.type = 'button'; pill.className = 'mup'; pill.innerHTML = svg(NOTE) + '<span></span>'; cv.append(pill); pill.addEventListener('click', e => { e.stopPropagation(); music(); }); mUI();
     const ui = () => { $('#bMot').setAttribute('aria-pressed', live()); $('#bMot').disabled = mm.matches; R.classList.toggle('still', !live()); };
     const mot = () => { if (mm.matches) return; motion = !motion; st.set('motion', motion); ui(); if (!motion) { nums.forEach(rest); sks.forEach(wipe); } lastV = ''; arrive(); };
     $('#bTxt').addEventListener('click', text); $('#bMot').addEventListener('click', mot); mm.addEventListener('change', () => { ui(); lastV = ''; arrive(); });
-    window.addEventListener('keydown', e => { if (open || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || D.querySelector('.ov:not([hidden]),#lb:not([hidden])')) return; const k = e.key.toLowerCase(); if (k === 'x') text(); else if (k === 'v') mot(); });
-    const dl = $('#hlp .keys'); if (dl) dl.insertAdjacentHTML('beforeend', '<dt><kbd>X</kbd></dt><dd>Text view: read an article in larger text</dd><dt><kbd>V</kbd></dt><dd>Movement on or off</dd>');
+    window.addEventListener('keydown', e => { if (open || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || D.querySelector('.ov:not([hidden]),#lb:not([hidden])')) return; const k = e.key.toLowerCase(); if (k === 'x') text(); else if (k === 'v') mot(); else if (k === 'n') music(); });
+    const dl = $('#hlp .keys'); if (dl) dl.insertAdjacentHTML('beforeend', '<dt><kbd>X</kbd></dt><dd>Text view: read an article in larger text</dd><dt><kbd>V</kbd></dt><dd>Movement on or off</dd><dt><kbd>N</kbd></dt><dd>Background music on or off</dd>');
     B.pf.on('flip', () => setTimeout(arrive, 30)); B.pf.on('changeState', e => { if (e.data === 'flipping' || e.data === 'user_fold') leave(); else if (e.data === 'read') setTimeout(arrive, 30); });
     B.pf.on('changeOrientation', () => setTimeout(arrive, 60)); D.addEventListener('visibilitychange', () => cover(vis().includes(0)));
     ui(); const go = () => setTimeout(arrive, 60); photo.complete ? go() : photo.addEventListener('load', go, {once: true});
