@@ -197,6 +197,8 @@ o=vec4(c,1.);}`;
   if (bar && B.pf) {
     bar.insertAdjacentHTML('afterbegin', '<button id="bTxt" class="ib" type="button" title="Text view, with larger text (X)" aria-label="Text view, with larger text"><span class="aa">Aa</span></button>');
     $('#fs').insertAdjacentHTML('beforebegin', '<button id="bMot" class="ib" type="button" title="Movement on or off (V)" aria-label="Movement">' + svg('<path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/><path d="M19 16v4M17 18h4"/>') + '</button>');
+    /* keep the page inside the space left between the toolbars, however they wrap */
+    { const sg = $('.stage'); let sz = ''; new ResizeObserver(() => { const z = sg.clientWidth + 'x' + sg.clientHeight; if (z === sz) return; sz = z; requestAnimationFrame(() => { B.fit(); window.dispatchEvent(new Event('resize')); }); }).observe(sg); }
     const ui = () => { $('#bMot').setAttribute('aria-pressed', live()); $('#bMot').disabled = mm.matches; R.classList.toggle('still', !live()); };
     const mot = () => { if (mm.matches) return; motion = !motion; st.set('motion', motion); ui(); if (!motion) { nums.forEach(rest); sks.forEach(wipe); } lastV = ''; arrive(); };
     $('#bTxt').addEventListener('click', text); $('#bMot').addEventListener('click', mot); mm.addEventListener('change', () => { ui(); lastV = ''; arrive(); });
