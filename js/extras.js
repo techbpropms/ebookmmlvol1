@@ -197,19 +197,34 @@ o=vec4(c,1.);}`;
     const n = Math.max(2, (vis()[0] || 0) + 1); ai = 0; A.forEach((p, i) => { if (p <= n) ai = i; }); paint(); shew(rv); rv.querySelector('.rvs').focus({preventScroll: true}); };
 
   /* ---- background music: loads and plays only when the reader asks ---- */
-  const LOOP = 160 / 3, NOTE = '<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>';
-  let mc = null, mg = null, ms = null, mOn = false, mBusy = false, pill = null;
-  const mUI = () => { const b = $('#bMus'); if (b) { b.setAttribute('aria-pressed', mOn); b.title = (mOn ? 'Stop the music' : 'Play music') + ' (N)'; b.setAttribute('aria-label', mOn ? 'Stop the music' : 'Play music'); } if (pill) pill.lastChild.textContent = mOn ? 'Stop music' : 'Play music'; };
+  const LOOP = 64, NOTE = '<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>';
+  let mSt = 0, mc = null, mg = null, ms = null, mOn = false, mBusy = false, pill = null;
+  let mv = Math.max(0, Math.min(100, +st.get('mvol', 70) || 0)), pan = null;
+  const lev = () => .84 * (mv / 100) * (mv / 100);
+  const mUI = () => { const b = $('#bMus'); if (b) { b.setAttribute('aria-pressed', mOn); b.title = 'Music and volume (N to play or stop)'; b.setAttribute('aria-label', 'Music and volume'); }
+    if (pan) { pan.querySelector('.mpb').innerHTML = svg(mOn ? '<path d="M7 5h4v14H7zM14 5h4v14h-4z"/>' : '<path d="M7 5l12 7-12 7z"/>') + '<span>' + (mOn ? 'Stop' : 'Play') + '</span>'; pan.querySelector('input').value = mv; pan.querySelector('input').style.setProperty('--p', mv + '%'); pan.querySelector('output').textContent = mv + '%'; } if (pill) pill.lastChild.textContent = mOn ? 'Stop music' : 'Play music'; };
   const vol = (v, t) => { if (!mg) return; const n = mc.currentTime; mg.gain.cancelScheduledValues(n); mg.gain.setTargetAtTime(v, n, t); };
   const music = async () => { if (mBusy) return; mOn = !mOn; mUI();
-    if (!mOn) { vol(0, .25); const c = mc; setTimeout(() => { if (!mOn && c) c.suspend(); }, 1200); return; }
+    if (!mOn) { vol(0, .35); const c = mc; setTimeout(() => { if (!mOn && c) c.suspend(); }, 1200); return; }
     try { mBusy = true; if (!mc) { mc = new (window.AudioContext || window.webkitAudioContext)(); mg = mc.createGain(); mg.gain.value = 0; mg.connect(mc.destination); } mc.resume();
-      if (!ms) { const r = await fetch('audio/theme.mp3'); if (!r.ok) throw 0; const d = await r.arrayBuffer(), b = await new Promise((y, n) => mc.decodeAudioData(d, y, n));
+      if (!ms) { const r = await fetch('audio/mist.mp3'); if (!r.ok) throw 0; const d = await r.arrayBuffer(), b = await new Promise((y, n) => mc.decodeAudioData(d, y, n));
         ms = mc.createBufferSource(); ms.buffer = b; ms.loop = true; ms.loopStart = .25; ms.loopEnd = .25 + LOOP; ms.connect(mg); ms.start(0, .5); }
-      mBusy = false; if (mOn) vol(.42, .9); } catch (e) { mBusy = false; mOn = false; mUI(); } };
+      mBusy = false; mSt = mc.currentTime; if (mOn) vol(lev(), 1.6); } catch (e) { mBusy = false; mOn = false; mUI(); } };
   /* softer while a page is read aloud, silent in a hidden tab */
-  setInterval(() => { if (mOn && !mBusy && mg && !D.hidden) vol(window.speechSynthesis && speechSynthesis.speaking ? .05 : .42, .4); }, 700);
+  setInterval(() => { if (mOn && !mBusy && mg && !D.hidden && mc.currentTime > mSt + 6) vol(window.speechSynthesis && speechSynthesis.speaking ? lev() * .12 : lev(), .4); }, 700);
   D.addEventListener('visibilitychange', () => { if (mc && mOn) D.hidden ? mc.suspend() : mc.resume(); });
+
+  /* volume panel */
+  const place = () => { const b = $('#bMus').getBoundingClientRect(), w = pan.offsetWidth; pan.style.left = Math.max(8, Math.min(innerWidth - w - 8, b.left + b.width / 2 - w / 2)) + 'px'; pan.style.bottom = innerHeight - b.top + 10 + 'px'; };
+  const panel = on => {
+    if (!pan) { pan = D.createElement('div'); pan.className = 'mpn'; pan.hidden = true; pan.setAttribute('role', 'group'); pan.setAttribute('aria-label', 'Music');
+      pan.innerHTML = '<button class="ib mpb" type="button"></button><label><span>Music volume</span><output></output><input id="mVol" type="range" min="0" max="100" step="5"></label>'; D.body.append(pan);
+      pan.querySelector('.mpb').addEventListener('click', music);
+      pan.querySelector('input').addEventListener('input', e => { mv = +e.target.value; st.set('mvol', mv); mUI(); if (mOn && !mBusy) vol(lev(), .06); }); mUI(); }
+    pan.hidden = !on; $('#bMus').setAttribute('aria-expanded', on); if (on) place(); };
+  D.addEventListener('pointerdown', e => { if (pan && !pan.hidden && !e.target.closest('.mpn,#bMus,.mup')) panel(false); }, true);
+  window.addEventListener('keydown', e => { if (e.key === 'Escape' && pan && !pan.hidden) { panel(false); $('#bMus').focus(); } });
+  window.addEventListener('resize', () => { if (pan && !pan.hidden) place(); });
 
   /* ---- buttons ---- */
   const bar = $('.rdr .tl');
@@ -218,8 +233,8 @@ o=vec4(c,1.);}`;
     $('#fs').insertAdjacentHTML('beforebegin', '<button id="bMot" class="ib" type="button" title="Movement on or off (V)" aria-label="Movement">' + svg('<path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/><path d="M19 16v4M17 18h4"/>') + '</button>');
     /* keep the page inside the space left between the toolbars, however they wrap */
     { const sg = $('.stage'); let sz = ''; new ResizeObserver(() => { const z = sg.clientWidth + 'x' + sg.clientHeight; if (z === sz) return; sz = z; requestAnimationFrame(() => { B.fit(); window.dispatchEvent(new Event('resize')); }); }).observe(sg); }
-    $('#bSnd').insertAdjacentHTML('beforebegin', '<button id="bMus" class="ib" type="button" aria-pressed="false">' + svg(NOTE) + '</button>'); $('#bMus').addEventListener('click', music);
-    pill = D.createElement('button'); pill.type = 'button'; pill.className = 'mup'; pill.innerHTML = svg(NOTE) + '<span></span>'; cv.append(pill); pill.addEventListener('click', e => { e.stopPropagation(); music(); }); mUI();
+    $('#bSnd').insertAdjacentHTML('beforebegin', '<button id="bMus" class="ib" type="button" aria-pressed="false">' + svg(NOTE) + '</button>'); $('#bMus').addEventListener('click', () => { const o = !pan || pan.hidden; if (o && !mOn) music(); panel(o); });
+    pill = D.createElement('button'); pill.type = 'button'; pill.className = 'mup'; pill.innerHTML = svg(NOTE) + '<span></span>'; cv.append(pill); pill.addEventListener('click', e => { e.stopPropagation(); music(); panel(mOn); }); mUI();
     const ui = () => { $('#bMot').setAttribute('aria-pressed', live()); $('#bMot').disabled = mm.matches; R.classList.toggle('still', !live()); };
     const mot = () => { if (mm.matches) return; motion = !motion; st.set('motion', motion); ui(); if (!motion) { nums.forEach(rest); sks.forEach(wipe); } lastV = ''; arrive(); };
     $('#bTxt').addEventListener('click', text); $('#bMot').addEventListener('click', mot); mm.addEventListener('change', () => { ui(); lastV = ''; arrive(); });
