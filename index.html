@@ -2496,7 +2496,7 @@ html{hyphenate-limit-chars:6 3 2}
   const D = {"v1": "1C-EzATXw0ljIpoLnNeaoub-_rIBuWCN0", "v2": "1IWhA9kQmT8y_fS2TnETGwIeri-2iXwEh", "v3": "17LmJSxZBrKevR57jlc3lFhj8Af-b-mSl", "v4": "1bxjF6mxll6bINjcahyB4J2wCbeaW6NbL"};
   const $ = id => document.getElementById(id);
   const lb = $('lb'), s = $('lbs'), t = $('lbt'), c = $('lbc'), bp = $('lbp'), bn = $('lbn'), bx = $('lbx');
-  const N = 4;
+  const N = 3;
   let last = null;
   const cur = () => Math.round(s.scrollLeft / Math.max(1, s.clientWidth));
   const upd = () => { const i = cur(); c.textContent = 'Page ' + (i + 1) + ' of ' + N; bp.disabled = i <= 0; bn.disabled = i >= N - 1; };
@@ -2506,7 +2506,7 @@ html{hyphenate-limit-chars:6 3 2}
     const a = A[v]; if (!a) return;
     last = document.activeElement;
     t.innerHTML = (window.BTW_LOGO || 'Behind the WHEEL') + ' · ' + a[0] + ' · ' + a[1];
-    s.innerHTML = [1, 2, 3, 4].map(k => '<figure><img src="img/archive/' + v + '-' + k + '.jpg" alt="' + a[0] + ', ' + a[1] + ', page ' + k + ' of 4"></figure>').join('');
+    s.innerHTML = [1, 2, 3].map(k => '<figure><img src="img/archive/' + v + '-' + k + '.jpg" alt="' + a[0] + ', ' + a[1] + ', page ' + k + '"></figure>').join('');
     $('lbd').href = 'https://drive.google.com/file/d/' + D[v] + '/view';
     lb.hidden = false;
     requestAnimationFrame(() => { s.scrollLeft = (p - 1) * s.clientWidth; upd(); bx.focus(); });
