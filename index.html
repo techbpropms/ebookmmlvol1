@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="btw-build" content="20261230-2047">
+<meta name="btw-build" content="20261230-2108">
 <script>/* newest version for every reader: when a newer build is published, an open or saved copy reloads itself once */
-(function(){var B='20261230-2047';function chk(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;var k='btw-upd-'+v.build;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace(location.pathname+'?v='+v.build+location.hash)}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+(function(){var B='20261230-2108';function chk(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;var k='btw-upd-'+v.build;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace(location.pathname+'?v='+v.build+location.hash)}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Behind the WHEEL · Digital edition from 2 January 2027 · Marikar Group</title>
@@ -90,7 +90,7 @@ p{font-size:15.5px;line-height:1.6;margin-top:12px}
   var gone = false;
   function go(){ if (gone) return; gone = true;
     fetch('./?t=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.text(); }).then(function(t){
-      location.replace(t.indexOf('js/page-flip' + '.browser.js') > -1 ? './?v=' + Date.now() + location.hash : 'book.html' + location.hash);
+      location.replace(t.indexOf('js/page-' + 'flip.browser.js') > -1 ? './?v=' + Date.now() + location.hash : 'book.html' + location.hash);
     }).catch(function(){ location.replace('book.html' + location.hash); }); }
   function tick(){
     var ms = launch - Date.now();
