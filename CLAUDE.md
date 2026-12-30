@@ -1,0 +1,25 @@
+# Behind the WHEEL · Issue 01 ebook (https://mmlvol1.clpllp.in)
+
+Public GitHub Pages site for the Marikar Group house magazine, Issue 01 (October–December 2026).
+Owner: tech@bpropms.com (GitHub `techbpropms`). Custom domain via `CNAME`; DNS is a CNAME record
+`mmlvol1.clpllp.in → techbpropms.github.io` in Hostinger.
+
+## Until the launch at 9:30 IST on 2 January 2027
+- `index.html` is the launch holding page ("Thank you for scanning… available from 2 January"), with a
+  countdown to 9:30 IST. From 9:30 IST it sends visitors to `book.html` by itself.
+- `book.html` is the page-turning flipbook. **Edit the flipbook in `book.html`, not `index.html`.**
+- A scheduled task runs at 9:30 IST on 2 Jan 2027: it renames `index.html` → `soon.html`, `book.html` →
+  `index.html`, and leaves a small `book.html` that redirects to `./`. After that, edit `index.html` again.
+
+## Editor's decisions to keep
+- Background music (`audio/mist.mp3`, code in `js/extras.js`) starts on **every opening**. Where the browser
+  blocks sound, it starts on the reader's first tap/click/key. The reader can stop it or change the volume
+  (♪ button, or N); the volume is remembered, the music starts again on each visit. Bump `extras.js?v=` in
+  the flipbook when that file changes.
+- Page 3 has no "Adapted from Behind the WHEEL Vol. I and Vol. II…" source line.
+- Cover and back-cover QR codes open https://mmlvol1.clpllp.in.
+
+## Working on this repository
+- More than one Claude session may work here. Always fetch and build on the newest `main`; push fast-forward
+  only; never force-push or rewrite history.
+- Test locally before pushing (`python3 -m http.server`, then open `/` and `/book.html`).
