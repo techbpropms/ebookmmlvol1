@@ -202,24 +202,31 @@ o=vec4(c,1.);}`;
   const LOOP = 64, NOTE = '<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>';
   let mSt = 0, mc = null, mg = null, ms = null, mOn = false, mBusy = false, pill = null, gArm = false;
   const live2 = () => !!(mc && mc.state === 'running');
-  let mv = Math.max(0, Math.min(100, +st.get('mvol', 70) || 0)), pan = null;
+  let mv = Math.max(0, Math.min(100, +st.get('mvol', 70) || 0)), pan = null, gate = null, armed = false;
+  if (mv < 20) mv = 60;  /* every opening is heard: a volume left near zero comes back at a normal level */
   const lev = () => .84 * (mv / 100) * (mv / 100);
-  const mUI = () => { const b = $('#bMus'); if (b) { b.setAttribute('aria-pressed', mOn); b.title = 'Music and volume (N to play or stop)'; b.setAttribute('aria-label', 'Music and volume'); }
+  const mUI = () => { if (gate && (live2() || !mOn)) gate.hidden = true; const b = $('#bMus'); if (b) { b.setAttribute('aria-pressed', mOn); b.title = 'Music and volume (N to play or stop)'; b.setAttribute('aria-label', 'Music and volume'); }
     if (pan) { pan.querySelector('.mpb').innerHTML = svg(mOn ? '<path d="M7 5h4v14H7zM14 5h4v14h-4z"/>' : '<path d="M7 5l12 7-12 7z"/>') + '<span>' + (mOn ? 'Stop' : 'Play') + '</span>'; pan.querySelector('input').value = mv; pan.querySelector('input').style.setProperty('--p', mv + '%'); pan.querySelector('output').textContent = mv + '%'; } if (pill) pill.lastChild.textContent = !mOn ? 'Play music' : live2() ? 'Stop music' : 'Tap for music'; };
   const vol = (v, t) => { if (!mg) return; const n = mc.currentTime; mg.gain.cancelScheduledValues(n); mg.gain.setTargetAtTime(v, n, t); };
   /* first tap, click or key anywhere lets the waiting music start */
-  const arm = () => { const T = ['pointerdown', 'keydown', 'touchend'];
-    const go = () => { T.forEach(t => D.removeEventListener(t, go, true)); if (!mOn || !mc) return; gArm = true; setTimeout(() => { gArm = false; }, 900);
+  const arm = () => { if (armed) return; armed = true; const T = ['pointerdown', 'keydown', 'touchend'];
+    const go = () => { T.forEach(t => D.removeEventListener(t, go, true)); armed = false; if (!mOn || !mc) return; gArm = true; setTimeout(() => { gArm = false; }, 900);
       mc.resume().then(() => { mSt = mc.currentTime; if (mOn) vol(lev(), 1.6); mUI(); }); };
     T.forEach(t => D.addEventListener(t, go, true)); };
+  /* the browser is holding the sound back: ask for the one tap it needs. Any tap or key starts the music and closes this */
+  const gateShow = () => { if (pdf) return; if (gate) { gate.hidden = false; return; }
+    gate = D.createElement('div'); gate.className = 'mgate'; gate.setAttribute('role', 'dialog'); gate.setAttribute('aria-modal', 'true'); gate.setAttribute('aria-labelledby', 'mgT');
+    gate.innerHTML = '<div class="mgc"><div class="mgi">' + svg(NOTE) + '</div><h2 id="mgT">Turn on the music</h2><p><i>Behind the WHEEL</i> comes with its own music. Tap anywhere to start it.</p><button type="button" class="mgb">' + svg('<path d="M7 5l12 7-12 7z"/>') + '<span>Play music</span></button><small>Change the volume any time with the \u266a\u00a0button.</small></div>';
+    D.body.append(gate); try { gate.querySelector('.mgb').focus({preventScroll: true}); } catch (e) {} };
   const music = async auto => { if (mBusy) return;
     if (auto !== true && (gArm || (mOn && mc && !live2()))) { gArm = false; if (mc) mc.resume(); return; }  /* that touch was the one that started it */
     mOn = !mOn; mUI();
     if (!mOn) { vol(0, .35); const c = mc; setTimeout(() => { if (!mOn && c) c.suspend(); }, 1200); return; }
     try { mBusy = true; if (!mc) { mc = new (window.AudioContext || window.webkitAudioContext)(); mg = mc.createGain(); mg.gain.value = 0; mg.connect(mc.destination); } mc.resume();
+      setTimeout(() => { if (mOn && mc && !live2()) { arm(); gateShow(); } }, 700);
       if (!ms) { const r = await fetch('audio/mist.mp3'); if (!r.ok) throw 0; const d = await r.arrayBuffer(), b = await new Promise((y, n) => mc.decodeAudioData(d, y, n));
         ms = mc.createBufferSource(); ms.buffer = b; ms.loop = true; ms.loopStart = .25; ms.loopEnd = .25 + LOOP; ms.connect(mg); ms.start(0, .5); }
-      mBusy = false; mSt = mc.currentTime; if (mOn) vol(lev(), 1.6); mc.onstatechange = mUI; if (!live2()) arm(); mUI(); } catch (e) { mBusy = false; mOn = false; mUI(); } };
+      mBusy = false; mSt = mc.currentTime; if (mOn) vol(lev(), 1.6); mc.onstatechange = mUI; if (!live2()) { arm(); gateShow(); } mUI(); } catch (e) { mBusy = false; mOn = false; mUI(); } };
   /* softer while a page is read aloud, silent in a hidden tab */
   setInterval(() => { if (mOn && !mBusy && mg && !D.hidden && mc.currentTime > mSt + 6) vol(window.speechSynthesis && speechSynthesis.speaking ? lev() * .12 : lev(), .4); }, 700);
   D.addEventListener('visibilitychange', () => { if (mc && mOn) D.hidden ? mc.suspend() : mc.resume(); });

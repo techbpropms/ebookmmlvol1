@@ -16,6 +16,8 @@ Owner: tech@bpropms.com (GitHub `techbpropms`). Custom domain via `CNAME`; DNS i
   blocks sound, it starts on the reader's first tap/click/key. The reader can stop it or change the volume
   (♪ button, or N); the volume is remembered, the music starts again on each visit. Bump `extras.js?v=` in
   the flipbook when that file changes.
+- Music is compulsory on every opening: where the browser holds the sound back, a "Turn on the music" pop-up
+  covers the ebook until the first tap, which starts the music. A volume left below 20% opens at 60%.
 - Page 3 has no "Adapted from Behind the WHEEL Vol. I and Vol. II…" source line.
 - Cover and back-cover QR codes open https://mmlvol1.clpllp.in.
 
