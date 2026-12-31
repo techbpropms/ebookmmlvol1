@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <script>/* Safari and iPhone browsers wrap "pretty" text by re-balancing whole paragraphs, which opens wide gaps in justified columns and pushes text off the page: mark them so plain wrapping is used */
 (function(){var u=navigator.userAgent;if(/AppleWebKit/.test(u)&&!/Chrome\/|Chromium|Edg\/|OPR\/|Android/.test(u))document.documentElement.classList.add("wk")})();</script>
-<meta name="btw-build" content="20261230-2341">
+<meta name="btw-build" content="20261231-0615">
 <script>/* newest version for every reader: when a newer build is published, an open or saved copy reloads itself once */
-(function(){var B='20261230-2341';function chk(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;var k='btw-upd-'+v.build;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace(location.pathname+'?v='+v.build+location.hash)}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+(function(){var B='20261231-0615';function chk(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v||!v.build||v.build===B)return;var k='btw-upd-'+v.build;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace(location.pathname+'?v='+v.build+location.hash)}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" as="script" href="js/page-flip.browser.js?v=20261230-2341" fetchpriority="high">
-<link rel="preload" as="script" href="js/extras.js?v=20261230-2341" fetchpriority="high">
-<link rel="preload" as="script" href="js/sketches.js?v=20261230-2341" fetchpriority="high">
+<link rel="preload" as="script" href="js/page-flip.browser.js?v=20261231-0615" fetchpriority="high">
+<link rel="preload" as="script" href="js/extras.js?v=20261231-0615" fetchpriority="high">
+<link rel="preload" as="script" href="js/sketches.js?v=20261231-0615" fetchpriority="high">
 <title>Behind the WHEEL · Issue 01 · October–December 2026 · Marikar Group</title>
 <meta name="description" content="Behind the WHEEL, Issue 01, October–December 2026: the house magazine of the Marikar Group, written by its own people. Read it as a page-turning digital edition.">
 <link rel="canonical" href="https://mmlvol1.clpllp.in/">
@@ -66,7 +66,7 @@ a.qbox *,.dqr *,.bqr *{pointer-events:none}
 @media (hover:hover){.qt:hover,a.qbox:hover,.sbqr:hover,.dqr:hover{transform:scale(1.05)}}
 a.qbox:focus-visible,.sbqr:focus-visible,.dqr:focus-visible{outline:.18em solid #c41e3a;outline-offset:.15em}
 </style>
-<link rel="stylesheet" href="css/extras.css?v=20261230-2341">
+<link rel="stylesheet" href="css/extras.css?v=20261231-0615">
 <style id="p3">.pg.fdr .fgrid.fgrid{row-gap:1.34em!important}.pg.fdr .fsm.fsm{margin-top:1.43em!important}</style>
 </head>
 <body>
@@ -381,6 +381,9 @@ body:not(.ready) .page{position:relative;width:min(100%,620px);aspect-ratio:210/
 .mdx .dc::first-letter{color:var(--mb)}
 .mdt .mdsig{margin-top:.9em;font:italic 600 1.35em/1.2 "Source Serif 4",serif;text-align:left;color:var(--mn)}
 
+@font-face{font-family:"SS4 Bold Italic";font-weight:700;font-style:italic;src:url(fonts/source-serif-4-latin-700-italic.woff2) format("woff2")}
+.ceo2 .mdt b{font-weight:700;color:#16181b}
+.ceo2 .mdt b i,.ceo2 .mdt i b{font-family:"SS4 Bold Italic","Source Serif 4",serif;font-weight:700;font-style:italic}
 .rh .k.rk{font:600 1.17em/1 Inter,sans-serif;color:var(--red);margin:0;padding:0;position:static;background:none}
 .ceo2{display:flex;flex-direction:column;gap:.8em;margin-top:.45em;flex:1;min-height:0}
 .ceo2 .cf{flex:none;position:relative;margin:0;border-radius:.3em;overflow:hidden;box-shadow:0 .5em 1.3em rgba(22,24,27,.2);border-bottom:.22em solid #21446f}
@@ -394,7 +397,7 @@ body:not(.ready) .page{position:relative;width:min(100%,620px);aspect-ratio:210/
 .ceo2 .ck span{font:600 .56em/1.2 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#4b5563}
 .ceo2 .mdt{font-size:.93em;line-height:1.5}
 .ceo2 .mdt p{margin:0 0 .5em;text-align:justify;hyphens:none;text-wrap:pretty}
-.ceo2 .mdt .mds{font:italic 400 1.1em "Source Serif 4",serif;margin-bottom:.2em;text-align:left}
+.ceo2 .mdt .mds{font:italic 700 1.1em "SS4 Bold Italic","Source Serif 4",serif;color:#16181b;margin-bottom:.2em;text-align:left}
 .ceo2 .dc::first-letter{color:#21446f}
 .ceo2 .mdt .mdsig{margin:.45em 0 0;font:italic 600 1.35em/1.2 "Source Serif 4",serif;text-align:left;color:#162f50;break-inside:avoid}
 </style>
@@ -408,10 +411,10 @@ body:not(.ready) .page{position:relative;width:min(100%,620px);aspect-ratio:210/
     </figure>
     <div class="mdt just">
       <p class="mds">Dear Friends,</p>
-      <p class="dc">The Marikar Group has the privilege of having completed 116 years in business and a corporate history of 101 years. This has been possible due to the trust that our customers and society, at large, have in the Group and its hard-earned reputation for ethical business practices.</p>
+      <p class="dc">The <b>Marikar Group</b> has the privilege of having completed <b>116</b> years in business and a corporate history of <b>101</b> years. This has been possible due to the trust that our customers and society, at large, have in the Group and its hard-earned reputation for ethical business practices.</p>
       <p style="letter-spacing:0.015em;word-spacing:0.015em">As we move through the second quarter of the 21st century, the Group entities have a renewed focus on achieving leadership in every market where they operate, in terms of strengthening market share, enhancing customer delight, promoting employee and stakeholder happiness and achieving sustainable profitability through efficient and effective operations. In addition, the Group will continue its activities towards environmental sustainability, biodiversity conservation and social welfare.</p>
       <p style="letter-spacing:-0.01em;word-spacing:0em;font-size:0.99em!important">The Group’s fresh impetus is fuelled and propelled by a strong, vibrant team which combines deep experience, strong systems and processes, determination and perseverance with fresh innovative ideas, faster implementation of plans, the agility for quick changes and adaptation of technology.</p>
-      <p>I am extremely happy that <i>Behind the WHEEL</i> is back on the road. This is an initiative by the cohesive team at Marikar and I am sure that every reader will find its contents engaging, informative and enriching.</p>
+      <p>I am extremely happy that <b><i>Behind the WHEEL</i></b> is back on the road. This is an initiative by the cohesive team at Marikar and I am sure that every reader will find its contents engaging, informative and enriching.</p>
       <p style="letter-spacing:-0.005em;word-spacing:0em">My congratulations to the editorial team and best wishes to all members of the expanding Marikar family for a wonderful and prosperous future.</p>
       <p class="mdsig">Zulfiquar Marikar</p>
     </div>
@@ -2691,7 +2694,7 @@ html{hyphenate-limit-chars:6 3 2}
   <div id="zs"><div id="zc"></div></div>
 </div>
 <div id="toast" hidden role="status"><span id="toastT"></span></div>
-<script src="js/page-flip.browser.js?v=20261230-2341"></script>
+<script src="js/page-flip.browser.js?v=20261231-0615"></script>
 <script>
 {
   if (window.__PDF) document.documentElement.classList.add('pdf');
@@ -2770,8 +2773,8 @@ html{hyphenate-limit-chars:6 3 2}
   window.BTW = {get pf() { return pf; }, pages, N, go, fit, upd: () => { if (pf) upd(); }};
 }
 </script>
-<script src="js/sketches.js?v=20261230-2341"></script>
-<script src="js/extras.js?v=20261230-2341"></script>
+<script src="js/sketches.js?v=20261231-0615"></script>
+<script src="js/extras.js?v=20261231-0615"></script>
 <script>
 {
   const B = window.BTW;
