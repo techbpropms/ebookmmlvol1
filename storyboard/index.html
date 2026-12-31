@@ -28,6 +28,58 @@ button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="winstyle">
+/* score submission: online game only (editor, 31 Dec 2026) */
+.prize{display:flex;gap:10px;align-items:flex-start;max-width:32em;margin:0 0 20px;padding:10px 14px;border-radius:12px;background:rgba(242,193,78,.12);border:1px solid rgba(242,193,78,.45);font:400 15px/1.45 Inter,sans-serif;color:#f4e3b5}
+.prize b{color:#f2c14e}
+.prize svg,.win svg,.winfab svg,.wind .cup svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.prize svg{color:#f2c14e;margin-top:1px}
+.win{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 22px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:700;font-size:17px;box-shadow:0 8px 22px rgba(200,16,46,.35)}
+.winsm{font-size:13px!important;color:#c9cbcf;margin:8px 0 14px!important}
+.winfab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:30;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 14px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.winfab b{background:#fff;color:var(--red);border-radius:999px;padding:2px 8px;font:700 13px/1.3 Oswald,sans-serif}
+.wind{width:min(560px,calc(100vw - 16px));max-height:calc(100dvh - 16px);padding:0;border:0;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.45);overflow:auto}
+.wind::backdrop{background:rgba(10,11,13,.7)}
+.wind form,.wind .done{padding:20px 20px 16px}
+.wind header{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.wind .cup{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#16181b;color:#f2c14e}
+.wind h2{font-size:24px}
+.wind .sub{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.wind .x{margin-left:auto;flex:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:22px;line-height:1}
+.yourscore{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;background:#16181b;color:#fff;margin-bottom:16px}
+.yourscore span{font:600 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f2c14e}
+.yourscore b{font:700 26px/1 Oswald,sans-serif}
+.yourscore em{font-style:normal;color:#c9cbcf;font-size:14px}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px}
+.wgrid .full{grid-column:1/-1}
+.wf{display:flex;flex-direction:column;gap:5px;margin:0;border:0;padding:0}
+.wf > span,.wf legend{font:600 13px/1.3 Inter,sans-serif}
+.wf legend{padding:0;margin-bottom:6px}
+.wf input[type=text],.wf input[type=tel],.wf input[type=email]{width:100%;min-height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:400 16px Inter,sans-serif}
+.wf input:focus{outline:none;border-color:var(--e2);box-shadow:0 0 0 3px rgba(31,79,143,.2)}
+.wf input[aria-invalid=true]{border-color:var(--red)}
+.tel{display:flex}
+.tel i{display:grid;place-items:center;padding:0 10px;border:1.5px solid var(--line);border-right:0;border-radius:10px 0 0 10px;font:600 15px Inter,sans-serif;font-style:normal;color:var(--mute);background:var(--card)}
+.tel input{border-radius:0 10px 10px 0!important}
+.yn{display:flex;gap:8px;flex-wrap:wrap}
+.yn label{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font:500 15px Inter,sans-serif;cursor:pointer}
+.yn label:has(input:checked){border-color:var(--e2);background:light-dark(#e9f0fa,#18263a)}
+.yn input,.wok input{width:20px;height:20px;accent-color:var(--e2);margin:0}
+.wstaff{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px;padding:12px;border-radius:12px;background:light-dark(#f1f4f9,#15191f);border:1px dashed var(--line)}
+.wok{display:flex;gap:10px;align-items:flex-start;font:400 14px/1.45 Inter,sans-serif;color:var(--ink)}
+.wok input{margin-top:2px;flex:none}
+.werr{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:light-dark(#fdecee,#3a1219);color:light-dark(#9f0d25,#ffb3bf);font:500 14px/1.4 Inter,sans-serif}
+.wind footer{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.wind footer button,.wind .done button{min-height:48px;padding:0 18px;border-radius:12px;font-weight:700;font-size:16px;white-space:nowrap}
+.wlater{border:1.5px solid var(--line);background:transparent}
+.wsend{border:0;background:var(--red);color:#fff}
+.wfine{margin:10px 0 0;font-size:12.5px;color:var(--mute);text-align:right}
+.wind .done{text-align:center;padding:30px 22px 24px}
+.wind .done .cup{margin:0 auto 12px;width:64px;height:64px;border-radius:50%}
+.wind .done .cup svg{width:32px;height:32px}
+.wind .done p{font:400 16px/1.55 "Source Serif 4",Georgia,serif;margin:10px auto 18px;max-width:26em}
+@media (max-width:560px){.wgrid,.wstaff{grid-template-columns:minmax(0,1fr)}.wind form{padding:16px 14px 14px}.wind footer button{flex:1;padding:0 10px;font-size:15px}.wfine{text-align:center}}
+</style>
 </head>
 <body>
 
@@ -79,6 +131,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <h1>Drive through <em>116 years</em> of the Marikar Group</h1>
       <p>From a store in the tea hills of Munnar in 1910 to a café back in the same hills, a true story told in nineteen stops. Scroll down the road and your vehicle drives with you.</p>
       <ul class="how"><li><b>19</b> stops to stamp</li><li><b>3</b> pit-stop quizzes</li><li><b>1</b> hidden garage to open</li></ul>
+      <p class="prize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v8a5 5 0 0 1-10 0V4zM7 7H4.5a2.5 2.5 0 0 0 2.6 3.9M17 7h2.5a2.5 2.5 0 0 1-2.6 3.9"/></svg><span><b>Play and win exciting prizes!</b> Score as high as you can, then submit your score from the finish line. Submitting is optional.</span></p>
       <button class="go" id="start" type="button">Start the drive ↓</button>
     </div>
     <svg class="map" viewBox="0 0 520 330" role="img" aria-label="Map of the journey: Munnar, Thiruvananthapuram, Ernakulam, Nagercoil and Thanjavur joined by a winding road">
@@ -195,12 +248,43 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="r">
       <div class="badge" id="badge"><small>YOUR RANK</small><b id="rank">Learner’s licence</b><span id="score">0</span></div>
       <p id="rankTxt">Collect stamps and answer the pit-stop quizzes to climb the ranks.</p>
+      <button class="win" id="winBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v8a5 5 0 0 1-10 0V4zM7 7H4.5a2.5 2.5 0 0 0 2.6 3.9M17 7h2.5a2.5 2.5 0 0 1-2.6 3.9"/></svg>Submit my score &amp; win</button>
+      <p class="winsm">Exciting prizes for top scorers. Submitting is optional.</p>
       <button class="again" id="again" type="button">Drive it again</button>
     </div>
   </div>
 </section>
 <p class="note">From <i>Behind the WHEEL</i>, Issue 01, October–December 2026, the house magazine of the Marikar Group, where the Story Board runs on pages 34 to 37. Facts are taken from the Marikar Group profile. Brand names are used as text only. <a href="../" target="_blank" rel="noopener">Read the magazine</a></p>
 
+<button class="winfab" id="winFab" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v8a5 5 0 0 1-10 0V4zM7 7H4.5a2.5 2.5 0 0 0 2.6 3.9M17 7h2.5a2.5 2.5 0 0 1-2.6 3.9"/></svg>Submit score <b id="winPts">0</b></button>
+<dialog class="wind" id="winD" aria-labelledby="winT">
+  <form id="winF" novalidate>
+    <header><div class="cup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v8a5 5 0 0 1-10 0V4zM7 7H4.5a2.5 2.5 0 0 0 2.6 3.9M17 7h2.5a2.5 2.5 0 0 1-2.6 3.9"/></svg></div><div><h2 id="winT">Submit your score</h2><p class="sub">Play and win exciting prizes from the Marikar Group. Submitting is optional.</p></div><button type="button" class="x" id="winX" aria-label="Close">×</button></header>
+    <div class="yourscore"><span>Your score</span><b id="winScore">0 / 200</b><em id="winRank">Learner’s licence</em></div>
+    <div class="wgrid">
+      <label class="wf full"><span>Full name *</span><input type="text" name="name" autocomplete="name" maxlength="80" placeholder="Your name"></label>
+      <label class="wf"><span>Mobile number *</span><span class="tel"><i>+91</i><input type="tel" name="mobile" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile"></span></label>
+      <label class="wf"><span>Email ID *</span><input type="email" name="email" autocomplete="email" maxlength="120" placeholder="name@example.com"></label>
+      <label class="wf full"><span>Location *</span><input type="text" name="location" autocomplete="address-level2" maxlength="80" placeholder="Town or city"></label>
+      <fieldset class="wf full"><legend>Are you part of the Marikar Group? *</legend>
+        <div class="yn"><label><input type="radio" name="member" value="Yes"> Yes, I work with the Group</label><label><input type="radio" name="member" value="No"> No</label></div></fieldset>
+      <div class="wstaff full" id="winStaff" hidden>
+        <label class="wf"><span>Designation *</span><input type="text" name="designation" autocomplete="organization-title" maxlength="80" placeholder="e.g. Service Advisor"></label>
+        <label class="wf"><span>Branch / Unit / Division *</span><input type="text" name="unit" autocomplete="organization" maxlength="100" placeholder="e.g. Marikar Motors, Thiruvananthapuram"></label>
+      </div>
+      <label class="wok full"><input type="checkbox" name="consent"><span>I agree that the Marikar Group may use these details to check my entry and contact me about the prizes.</span></label>
+    </div>
+    <p class="werr" id="winErr" role="alert" hidden></p>
+    <footer><button type="button" class="wlater" id="winLater">Not now</button><button type="submit" class="wsend">Submit my score</button></footer>
+    <p class="wfine">Your details are used only for this contest.</p>
+  </form>
+  <div class="done" id="winDone" hidden>
+    <div class="cup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v8a5 5 0 0 1-10 0V4zM7 7H4.5a2.5 2.5 0 0 0 2.6 3.9M17 7h2.5a2.5 2.5 0 0 1-2.6 3.9"/></svg></div>
+    <h2>Thank you!</h2>
+    <p id="winThanks"></p>
+    <button type="button" class="wsend" id="winOk">Back to the drive</button>
+  </div>
+</dialog>
 <script>
 {
   const ART = {
@@ -306,7 +390,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   const points = () => S.stamps.length * 5 + Object.values(S.quiz).filter(v => v.ok).length * 10 + (S.garage.length === GARAGE.length ? 15 : 0);
   const MAX = STOPS.length * 5 + 9 * 10 + 15;
   const RANKS = [[0, 'Learner’s licence', 'Keep driving: every stop you reach and every question you get right moves you up.'], [80, 'Road captain', 'You know the road well. A few more stamps or right answers make you a Heritage driver.'], [150, 'Heritage driver', 'You know the Marikar story like family. Pass the road on to a colleague.']];
-  const hud = () => {
+  let hud = () => {
     const p = points();
     $('pts').textContent = p; $('stp').textContent = S.stamps.length + '/' + STOPS.length;
     $('fuel').style.width = Math.round(p / MAX * 100) + '%';
@@ -377,6 +461,67 @@ button{font:inherit;color:inherit;cursor:pointer}
     const g = $('gnote'); if (g) g.textContent = '0 of 15 opened · 15 bonus points when the garage is full';
     yrShown = 1910; $('yr').textContent = 1910; hud(); window.scrollTo(0, 0);
   });
+
+  /* score submission: online game only. Optional; every field is needed when the reader chooses to submit. */
+  /* entries go to the Google Form 'Drive Through 116 Years - score entries' (tech@bpropms.com), answers in the linked Google Sheet */
+  const WIN = {endpoint: 'https://docs.google.com/forms/d/e/1FAIpQLSc2yPeqKskVTq_OXVj0WsZflOohGTaqAg4GQZmPmTO6avOCCA/formResponse',
+    f: {name: 2024649048, mobile: 1351284381, email: 871405068, location: 1160308942, member: 1925836665, designation: 1156397445,
+        unit: 1169325453, score: 1507495242, rank: 894825458, details: 454205251, when: 364215103}};
+  const wd = $('winD'), wf = $('winF'), werr = $('winErr');
+  const F = k => wf.elements.namedItem(k);  /* by name; wf.name would be the form's own name */
+  const rankOf = p => RANKS.filter(r => p >= r[0]).pop()[1];
+  const fab = $('winFab');
+  let atFinish = false;
+  const fabUI = () => { $('winPts').textContent = points(); fab.hidden = !(S.stamps.length >= 3 && !atFinish && !wd.open); };
+  new IntersectionObserver(es => es.forEach(e => { atFinish = e.isIntersecting; fabUI(); }), {threshold: .15}).observe($('finish'));
+  const hud0 = hud; hud = () => { hud0(); fabUI(); };
+  const ME = 'btw-sb-me';
+  const openWin = () => {
+    const p = points(); $('winScore').textContent = p + ' / ' + MAX; $('winRank').textContent = rankOf(p);
+    try { const m = JSON.parse(localStorage.getItem(ME)) || {}; ['name', 'mobile', 'email', 'location', 'designation', 'unit'].forEach(k => { if (m[k] && !F(k).value) F(k).value = m[k]; }); if (m.member) { const r = wf.querySelector('input[name=member][value="' + m.member + '"]'); if (r) r.checked = true; } } catch (e) {}
+    staffUI(); wf.hidden = false; $('winDone').hidden = true; werr.hidden = true;
+    wd.showModal(); fabUI();
+  };
+  const staffUI = () => { $('winStaff').hidden = (wf.querySelector('input[name=member]:checked') || {}).value !== 'Yes'; };
+  wf.addEventListener('change', e => { if (e.target.name === 'member') staffUI(); e.target.removeAttribute('aria-invalid'); });
+  F('mobile').addEventListener('input', () => { F('mobile').value = F('mobile').value.replace(/\D/g, '').slice(0, 10); });
+  const shut = () => { wd.close(); fabUI(); };
+  [$('winBtn'), fab].forEach(b => b.addEventListener('click', openWin));
+  $('winX').addEventListener('click', shut); $('winLater').addEventListener('click', shut); $('winOk').addEventListener('click', shut);
+  wd.addEventListener('close', fabUI);
+  wf.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = k => (F(k).value || '').trim(), member = (wf.querySelector('input[name=member]:checked') || {}).value || '';
+    const bad = [];
+    const need = (ok, k, msg) => { if (!ok) { bad.push(msg); if (k) F(k).setAttribute('aria-invalid', 'true'); } };
+    need(v('name').length >= 2, 'name', 'your full name');
+    need(/^[6-9]\d{9}$/.test(v('mobile')), 'mobile', 'a 10-digit mobile number');
+    need(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')), 'email', 'a valid email ID');
+    need(v('location').length >= 2, 'location', 'your location');
+    need(!!member, null, 'whether you are part of the Marikar Group');
+    if (member === 'Yes') { need(!!v('designation'), 'designation', 'your designation'); need(!!v('unit'), 'unit', 'your branch, unit or division'); }
+    need(F('consent').checked, null, 'your agreement to be contacted');
+    if (bad.length) { werr.textContent = 'Please add ' + bad.join(', ') + '.'; werr.hidden = false; return; }
+    werr.hidden = true;
+    const p = points();
+    const entry = {name: v('name'), mobile: '+91 ' + v('mobile'), email: v('email'), location: v('location'), member,
+      designation: member === 'Yes' ? v('designation') : '', unit: member === 'Yes' ? v('unit') : '',
+      score: p, max: MAX, rank: rankOf(p), stamps: S.stamps.length, quiz: Object.values(S.quiz).filter(x => x.ok).length, garage: S.garage.length, when: new Date().toISOString()};
+    try { localStorage.setItem(ME, JSON.stringify({name: entry.name, mobile: v('mobile'), email: entry.email, location: entry.location, member, designation: entry.designation, unit: entry.unit})); } catch (e2) {}
+    const body = new URLSearchParams();
+    const put = (k, val) => body.append('entry.' + WIN.f[k], val);
+    put('name', entry.name); put('mobile', entry.mobile); put('email', entry.email); put('location', entry.location); put('member', entry.member);
+    put('designation', entry.designation); put('unit', entry.unit); put('score', p + ' / ' + MAX); put('rank', entry.rank);
+    put('details', 'stamps ' + entry.stamps + '/' + STOPS.length + ', quiz ' + entry.quiz + '/9, garage ' + entry.garage + '/' + GARAGE.length);
+    put('when', new Date().toLocaleString('en-IN', {dateStyle: 'medium', timeStyle: 'short'}) + ' (' + entry.when + ')');
+    const send = wf.querySelector('.wsend'); send.disabled = true; send.textContent = 'Sending…';
+    try { await fetch(WIN.endpoint, {method: 'POST', mode: 'no-cors', body}); }
+    catch (e3) { werr.textContent = 'Your score could not be sent. Please check your internet connection and try again.'; werr.hidden = false; send.disabled = false; send.textContent = 'Submit my score'; return; }
+    send.disabled = false; send.textContent = 'Submit my score';
+    $('winThanks').textContent = entry.name.split(' ')[0] + ', your score of ' + p + ' points (' + entry.rank + ') has been submitted. Winners will be contacted on the mobile number or email you gave. Drive again any time to beat your score.';
+    wf.hidden = true; $('winDone').hidden = false;
+  });
+
 }
 </script>
 </body>

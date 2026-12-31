@@ -56,6 +56,16 @@ Owner: tech@bpropms.com (GitHub `techbpropms`). Custom domain via `CNAME`; DNS i
 - The text view (Aa) is the comfortable way to read on a phone; a tip points to it once per visit. It is built from
   the page text, so new pages appear there by themselves: check that new content reads well in it too.
 
+## Story Board game: score entries (online only)
+- `storyboard/index.html` invites players to "win exciting prizes" and lets them submit their score (optional):
+  name, mobile (+91, 10 digits), email, location, Marikar Group member (Yes/No), and designation and
+  branch/unit/division when Yes, plus a consent tick. Every field is checked before sending.
+- Entries post (no-cors) to the Google Form "Drive Through 116 Years - score entries (form)" in tech@bpropms.com
+  (form 1US0CYiGToRQHFKnsj_N5uggaw9yROP1qPTZC1SirMj0); answers land in the Google Sheet "Drive Through 116 Years -
+  score entries" (1BfZmPmihAQYw61NzqgySDA6JCwQwZAO9V6LiMwpHfSk). The entry IDs are in `WIN.f` in the page script:
+  if a question in the form is renamed, added or deleted, re-read the IDs from the form's FB_PUBLIC_LOAD_DATA_.
+- The form must stay published to "Anyone with the link" with email collection off, or entries stop arriving.
+
 ## Downloads
 - `downloads/` holds the high-resolution PDF and the print files for Issue 01 (linked from the editorial
   team's email). Replace these files when the magazine changes; keep the same file names.
