@@ -66,6 +66,17 @@ Owner: tech@bpropms.com (GitHub `techbpropms`). Custom domain via `CNAME`; DNS i
   if a question in the form is renamed, added or deleted, re-read the IDs from the form's FB_PUBLIC_LOAD_DATA_.
 - The form must stay published to "Anyone with the link" with email collection off, or entries stop arriving.
 
+## Sudoku (QR on page 31): participant details (online)
+- `sudoku/index.html` keeps the printed rules (employees only; name, branch, designation, employee code; entry by
+  WhatsApp) and adds mobile (+91, 10 digits), email, location and a consent tick, plus a "win exciting prizes" line.
+- Each player sends a "Started" row when they register ("Details updated" when they correct their details) and one
+  "Solved" row (time, hints, entry code) when they finish; `S.sentSolved` stops repeats, and a row that cannot be sent
+  waits in `S.out` and goes when the phone is back online. Players saved before 31 Dec are asked for the new fields.
+- Rows post (no-cors) to the Google Form "Sudoku Challenge - entries (form)" in tech@bpropms.com
+  (form 1EDPutMhc0DXMiwNjZXeLK-eufY7IPpk8PaqLbTcKdVQ); answers land in the Google Sheet "Sudoku Challenge - entries"
+  (1WoOISugTCR0jUzwbx6d3K0Ub9m12WgBu80fOT3L9pUw). Entry IDs are in `FORM.f` in the page script; same rules as the
+  Story Board form (re-read IDs if questions change; keep it open to anyone with the link, email collection off).
+
 ## Downloads
 - `downloads/` holds the high-resolution PDF and the print files for Issue 01 (linked from the editorial
   team's email). Replace these files when the magazine changes; keep the same file names.

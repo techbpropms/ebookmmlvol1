@@ -77,6 +77,17 @@ button{cursor:pointer}
 .fld input{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}
 .fld input:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 3px var(--rt)}
 .fld small{display:block;color:var(--red);font-size:13px;min-height:0}
+/* entries to the editorial team's sheet (31 Dec 2026) */
+.prize{display:flex;gap:10px;align-items:flex-start;max-width:34em;margin:0 0 18px;padding:10px 14px;border-radius:12px;background:light-dark(#fff6dd,#2a2414);border:1px solid light-dark(#f0d48a,#5c4a1c);font-size:15px;line-height:1.45}
+.prize b{color:var(--red)}
+.prize svg{width:22px;height:22px;flex:none;fill:none;stroke:light-dark(#b07c00,#f2c14e);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.fld .tel{display:flex}
+.fld .tel i{display:grid;place-items:center;padding:0 10px;border:1.5px solid var(--line);border-right:0;border-radius:10px 0 0 10px;font-style:normal;font-weight:600;color:var(--mute);background:var(--card)}
+.fld .tel input{border-radius:0 10px 10px 0}
+.okc{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;margin:4px 0 2px}
+.okc input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--red)}
+#fOkErr{display:block;color:var(--red);font-size:13px;margin-bottom:8px}
+.rec{font-size:14px;color:light-dark(#11663a,#8fe0b0);font-weight:600;margin:-6px 0 14px}
 .form .btn{width:100%;margin-top:6px;font-size:17px}
 .fine{font-size:13px;color:var(--mute);margin:12px 0 0}
 @media (max-width:760px){#reg .wrap{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:22px}}
@@ -87,16 +98,20 @@ button{cursor:pointer}
       <h1>The Issue 01 <em>Sudoku</em> challenge</h1>
       <p class="lede">A hard one, set for the first issue of the new Behind the WHEEL. Fill every row, column and 3×3 box with the numbers 1 to 9. The clock starts when you do.</p>
       <ul class="facts"><li>Level <b>Hard</b></li><li><b>26</b> clues</li><li><b>3</b> hints allowed</li><li>Entries by <b>WhatsApp</b></li></ul>
+      <p class="prize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v8a5 5 0 0 1-10 0V4zM7 7H4.5a2.5 2.5 0 0 0 2.6 3.9M17 7h2.5a2.5 2.5 0 0 1-2.6 3.9"/></svg><span><b>Play and win exciting prizes!</b> Solve it as fast as you can, with as few hints as you can.</span></p>
       <ol class="steps">
-        <li><span>1</span><p>Tell us who you are. Your details stay on this phone until you send your entry.</p></li>
+        <li><span>1</span><p>Tell us who you are. Your details reach the editorial team when you start, and your time when you finish.</p></li>
         <li><span>2</span><p>Solve the puzzle. Your progress is saved, so you can stop and come back on the same phone.</p></li>
         <li><span>3</span><p>Send your entry to the editorial team on WhatsApp with one tap. It carries your time and an entry code.</p></li>
       </ol>
     </div>
     <form class="form" id="f" novalidate>
       <h2>Your details</h2>
-      <p class="sub">All four are needed to take part.</p>
+      <p class="sub" id="fSub">All of these are needed to take part.</p>
       <label class="fld"><span>Full name</span><input id="fName" autocomplete="name" maxlength="60" required><small></small></label>
+      <label class="fld"><span>Mobile number</span><span class="tel"><i>+91</i><input id="fMobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="17" placeholder="10-digit mobile" required></span><small></small></label>
+      <label class="fld"><span>Email ID</span><input id="fEmail" type="email" autocomplete="email" maxlength="120" placeholder="name@example.com" required><small></small></label>
+      <label class="fld"><span>Location</span><input id="fLoc" autocomplete="address-level2" maxlength="60" placeholder="Town or city" required><small></small></label>
       <label class="fld"><span>Branch</span><input id="fBranch" list="branches" maxlength="60" placeholder="Start typing, e.g. Kollam" required><small></small></label>
       <datalist id="branches">
         <option value="Head office, Thiruvananthapuram"><option value="Honda, Thiruvananthapuram"><option value="Royal Enfield, Thiruvananthapuram">
@@ -107,8 +122,9 @@ button{cursor:pointer}
       </datalist>
       <label class="fld"><span>Designation</span><input id="fDesig" autocomplete="organization-title" maxlength="60" required><small></small></label>
       <label class="fld"><span>Employee code</span><input id="fCode" maxlength="20" autocapitalize="characters" spellcheck="false" required><small></small></label>
+      <label class="okc"><input type="checkbox" id="fOk"><span>I agree that the Marikar Group may use these details to check my entry and contact me about the prizes.</span></label><small id="fOkErr"></small>
       <button class="btn" type="submit" id="go">Start the puzzle</button>
-      <p class="fine">This challenge is for employees of the Marikar Group. The editorial team checks every employee code before any winner is named.</p>
+      <p class="fine">This challenge is for employees of the Marikar Group. The editorial team checks every employee code before any winner is named. Your details are used only for this contest.</p>
     </form>
   </div>
 </section>
@@ -234,6 +250,7 @@ kbd{display:inline-block;min-width:1.7em;text-align:center;padding:1px 6px;borde
     <div class="won">
       <h1>Chequered flag, <span id="dName"></span>!</h1>
       <p class="lede">You solved the Issue 01 Sudoku. Send your entry now so the editorial team can add you to the results.</p>
+      <p class="rec" id="dRec" hidden>Your time has been recorded with the editorial team. Please send your entry on WhatsApp too, as page 31 of the magazine asks.</p>
       <div class="stats"><div><b id="dTime">0:00</b><span>your time</span></div><div><b id="dHints">0</b><span>hints used</span></div></div>
       <div class="code"><span>Entry code</span><b id="dCode">BTW-0000-0000</b></div>
     </div>
@@ -350,17 +367,23 @@ kbd{display:inline-block;min-width:1.7em;text-align:center;padding:1px 6px;borde
   const show = v => { ['reg', 'game', 'done'].forEach(id => { $(id).hidden = id !== v; }); window.scrollTo(0, 0); };
 
   /* registration */
-  const F = {name: $('fName'), branch: $('fBranch'), desig: $('fDesig'), code: $('fCode')};
-  const fillForm = () => { if (!S.me) return; Object.keys(F).forEach(k => { F[k].value = S.me[k] || ''; }); };
+  const F = {name: $('fName'), mobile: $('fMobile'), email: $('fEmail'), loc: $('fLoc'), branch: $('fBranch'), desig: $('fDesig'), code: $('fCode')};
+  const fillForm = () => { if (!S.me) return; Object.keys(F).forEach(k => { F[k].value = S.me[k] || ''; }); $('fOk').checked = !!S.me.ok; };
+  F.mobile.addEventListener('input', () => { let d = F.mobile.value.replace(/\D/g, ''); if (d.length > 10 && d.startsWith('91')) d = d.slice(2); else if (d.length > 10 && d.startsWith('0')) d = d.slice(1); F.mobile.value = d.slice(0, 10); });
   F.code.addEventListener('input', () => { const p = F.code.selectionStart; F.code.value = F.code.value.toUpperCase(); try { F.code.setSelectionRange(p, p); } catch (e) {} });
   $('f').addEventListener('submit', e => {
     e.preventDefault();
     let ok = true;
-    Object.values(F).forEach(inp => { const bad = !inp.value.trim(); inp.nextElementSibling.textContent = bad ? 'Please fill this in.' : ''; inp.setAttribute('aria-invalid', bad); if (bad && ok) { inp.focus(); ok = false; } });
-    if (!ok) return;
-    S.me = {name: F.name.value.trim().replace(/\s+/g, ' '), branch: F.branch.value.trim(), desig: F.desig.value.trim(), code: normCode(F.code.value)};
+    const why = (k, v) => !v ? 'Please fill this in.' : k === 'mobile' && !/^[6-9]\d{9}$/.test(v) ? 'Please enter a 10-digit mobile number.' : k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? 'Please enter a valid email ID.' : '';
+    Object.entries(F).forEach(([k, inp]) => { const msg = why(k, inp.value.trim()); inp.closest('.fld').querySelector('small').textContent = msg; inp.setAttribute('aria-invalid', !!msg); if (msg && ok) { inp.focus(); ok = false; } });
+    $('fOkErr').textContent = $('fOk').checked ? '' : 'Please tick to agree before you start.';
+    if (!ok || !$('fOk').checked) return;
+    const first = !S.me || !S.me.mobile;
+    S.me = {name: F.name.value.trim().replace(/\s+/g, ' '), mobile: F.mobile.value.trim(), email: F.email.value.trim(), loc: F.loc.value.trim(),
+      branch: F.branch.value.trim(), desig: F.desig.value.trim(), code: normCode(F.code.value), ok: true};
     save();
-    if (S.solved) { finish(false); return; }
+    if (S.solved) { S.sentSolved = false; finish(false); return; }
+    send(first ? 'Started' : 'Details updated');
     startGame();
   });
 
@@ -504,6 +527,32 @@ kbd{display:inline-block;min-width:1.7em;text-align:center;padding:1px 6px;borde
     if (S.secs > 0) say('Welcome back. Your grid and your time are as you left them.');
   };
 
+  /* entries to the Google Form 'Sudoku Challenge - entries (form)' in tech@bpropms.com; answers land in its Google Sheet.
+     A row when a player starts and one when they solve it; an entry that cannot be sent waits on the phone and goes later. */
+  const FORM = {url: 'https://docs.google.com/forms/d/e/1FAIpQLSe55B0bR6y3bvlVRd1mf606p5jkNgYinbfT1wSY9FxgG4TP2A/formResponse',
+    f: {status: 1124879088, name: 281686619, mobile: 239108821, email: 1359147856, loc: 1831356049, desig: 2017112124, branch: 598302231,
+        code: 931260241, time: 1481568497, hints: 1880790898, ecode: 1510804951, when: 350286243}};
+  const post = e => {
+    const b = new URLSearchParams(), put = (k, v) => b.append('entry.' + FORM.f[k], v == null ? '' : String(v));
+    Object.keys(FORM.f).forEach(k => put(k, e[k]));
+    return fetch(FORM.url, {method: 'POST', mode: 'no-cors', body: b}).then(() => true, () => false);
+  };
+  const send = async (status, res) => {
+    const m = S.me || {}, d = new Date();
+    const e = {status, name: m.name, mobile: m.mobile ? '+91 ' + m.mobile : '', email: m.email, loc: m.loc, desig: m.desig, branch: m.branch, code: m.code,
+      time: res ? mmss(res.secs) + ' (' + words(res.secs) + ')' : '', hints: res ? res.hints : '', ecode: res ? res.ecode : '',
+      when: d.toLocaleString('en-IN', {dateStyle: 'medium', timeStyle: 'short'}) + ' (' + d.toISOString() + ')'};
+    if (!await post(e)) { S.out = (S.out || []).concat([e]); save(); return false; }
+    return true;
+  };
+  const flush = async () => {
+    const q = S.out || []; if (!q.length) return;
+    S.out = []; save();
+    for (const e of q) if (!await post(e)) { S.out.push(e); }
+    save();
+  };
+  addEventListener('online', flush);
+
   /* finish and send */
   const entryText = () => {
     const m = S.me, d = new Date(S.at || Date.now());
@@ -516,6 +565,11 @@ kbd{display:inline-block;min-width:1.7em;text-align:center;padding:1px 6px;borde
   const finish = celebrate => {
     if (!S.solved) { S.solved = true; S.at = Date.now(); save(); }
     const m = S.me;
+    if (!S.sentSolved) {
+      S.sentSolved = true; save();
+      send('Solved', {secs: S.secs, hints: S.hints, ecode: entryCode(m.name, m.code, S.secs, S.hints)});
+    }
+    $('dRec').hidden = false;
     $('dName').textContent = m.name.split(' ')[0];
     $('dTime').textContent = mmss(S.secs); $('dHints').textContent = S.hints;
     $('dCode').textContent = entryCode(m.name, m.code, S.secs, S.hints);
@@ -560,7 +614,9 @@ kbd{display:inline-block;min-width:1.7em;text-align:center;padding:1px 6px;borde
 
   /* start */
   fillForm();
-  if (S.me && S.solved) finish(false);
+  flush();
+  if (S.me && !S.me.mobile) { $('fSub').textContent = 'Please add your mobile number, email ID and location, and tick to agree, to carry on.'; show('reg'); }
+  else if (S.me && S.solved) finish(false);
   else if (S.me && (S.secs > 0 || S.v.some((v, i) => v && !G[i]))) startGame();
   else show('reg');
 }
